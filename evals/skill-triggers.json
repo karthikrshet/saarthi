@@ -1,50 +1,213 @@
 {
   "description": "Prompts a user might type, and the skill that should rank in the top 3. Run with `saarthi eval`.",
   "cases": [
-    { "prompt": "write the failing test first then implement the refund function", "expect": "tdd-workflow" },
-    { "prompt": "make sure everything passes before I open the PR: typecheck lint tests build", "expect": "verification-loop" },
+    {
+      "prompt": "write the failing test first then implement the refund function",
+      "expect": "tdd-workflow"
+    },
+    {
+      "prompt": "make sure everything passes before I open the PR: typecheck lint tests build",
+      "expect": "verification-loop"
+    },
     {
       "prompt": "integrate razorpay checkout with server side order creation and signature verification",
       "expect": "payment-gateway-integration"
     },
-    { "prompt": "our stripe webhook handler processes duplicate events twice", "expect": "webhook-handling" },
-    { "prompt": "add an idempotency key header so retried POST requests don't double charge", "expect": "idempotency" },
-    { "prompt": "generate a GST invoice with CGST SGST and IGST based on place of supply", "expect": "gst-invoicing" },
-    { "prompt": "set up UPI autopay mandate for recurring subscription in India", "expect": "upi-and-india-payments" },
-    { "prompt": "design a double entry ledger for wallet balances", "expect": "ledger-design" },
-    { "prompt": "build an MCP server exposing our orders API as tools", "expect": "mcp-server-development" },
-    { "prompt": "reduce Claude API cost with prompt caching on the system prompt", "expect": "prompt-caching" },
-    { "prompt": "build a RAG pipeline with hybrid search reranking and citations", "expect": "rag-pipelines" },
-    { "prompt": "write evals with graders to measure agent regression when we change the prompt", "expect": "agent-evals" },
-    { "prompt": "call the Anthropic Messages API with tool use and streaming", "expect": "anthropic-claude-api" },
-    { "prompt": "use OpenAI Responses API with structured outputs", "expect": "openai-api" },
-    { "prompt": "run llama locally with ollama and quantisation", "expect": "local-llms-ollama" },
-    { "prompt": "store embeddings in pgvector and choose HNSW index", "expect": "vector-databases" },
-    { "prompt": "get a second opinion review from codex and gemini on my diff", "expect": "cross-model-review" },
-    { "prompt": "defend the agent against prompt injection from web pages", "expect": "prompt-injection-defense" },
-    { "prompt": "add Langfuse tracing for tokens latency and cost of LLM calls", "expect": "llm-observability" },
-    { "prompt": "build a real time voice agent with STT and TTS and barge-in", "expect": "voice-agents" },
-    { "prompt": "support Kannada and Hindi speech to text with Sarvam", "expect": "sarvam-indic-ai" },
-    { "prompt": "write a multi-stage Dockerfile that runs as non-root", "expect": "docker-best-practices" },
-    { "prompt": "speed up our GitHub Actions CI with caching and pinned actions", "expect": "ci-cd-pipelines" },
-    { "prompt": "zero downtime migration to rename a column on a huge postgres table", "expect": "database-migrations" },
-    { "prompt": "this query is slow, run EXPLAIN ANALYZE and add an index", "expect": "query-optimization" },
-    { "prompt": "nestjs ValidationPipe DTO guards and module structure", "expect": "nestjs-patterns" },
-    { "prompt": "fastapi pydantic dependency injection async database session", "expect": "fastapi-patterns" },
-    { "prompt": "audit this page for WCAG keyboard focus and contrast", "expect": "accessibility" },
-    { "prompt": "improve LCP and CLS core web vitals", "expect": "web-performance" },
-    { "prompt": "save the session summary so I can resume tomorrow", "expect": "session-memory" },
-    { "prompt": "context window is full, prepare to compact without losing state", "expect": "strategic-compact" },
-    { "prompt": "scan our agent config for leaked keys and unsafe MCP permissions", "expect": "agent-security" },
-    { "prompt": "remove a leaked API key from git and rotate it", "expect": "secrets-management" },
-    { "prompt": "write a conventional commit and rebase onto main", "expect": "git-hygiene" },
-    { "prompt": "debug why this works locally but fails in CI", "expect": "debugging-method" },
-    { "prompt": "our playwright end to end checkout test is flaky", "expect": "flaky-test-triage" },
-    { "prompt": "write an architecture decision record comparing kafka and sqs", "expect": "adr-writing" },
-    { "prompt": "write a README with quick start and features", "expect": "readme-writing" },
-    { "prompt": "draft a LinkedIn launch post for my open source project", "expect": "launch-content" },
-    { "prompt": "prepare a YC application and pitch deck outline", "expect": "investor-materials" },
-    { "prompt": "format INR amounts with lakh crore grouping and translate the UI", "expect": "i18n-l10n" },
-    { "prompt": "represent money as integer paise and avoid floating point rounding bugs", "expect": "money-handling" }
+    {
+      "prompt": "our stripe webhook handler processes duplicate events twice",
+      "expect": "webhook-handling"
+    },
+    {
+      "prompt": "add an idempotency key header so retried POST requests don't double charge",
+      "expect": "idempotency"
+    },
+    {
+      "prompt": "generate a GST invoice with CGST SGST and IGST based on place of supply",
+      "expect": "gst-invoicing"
+    },
+    {
+      "prompt": "set up UPI autopay mandate for recurring subscription in India",
+      "expect": "upi-and-india-payments"
+    },
+    {
+      "prompt": "design a double entry ledger for wallet balances",
+      "expect": "ledger-design"
+    },
+    {
+      "prompt": "build an MCP server exposing our orders API as tools",
+      "expect": "mcp-server-development"
+    },
+    {
+      "prompt": "reduce Claude API cost with prompt caching on the system prompt",
+      "expect": "prompt-caching"
+    },
+    {
+      "prompt": "build a RAG pipeline with hybrid search reranking and citations",
+      "expect": "rag-pipelines"
+    },
+    {
+      "prompt": "write evals with graders to measure agent regression when we change the prompt",
+      "expect": "agent-evals"
+    },
+    {
+      "prompt": "call the Anthropic Messages API with tool use and streaming",
+      "expect": "anthropic-claude-api"
+    },
+    {
+      "prompt": "use OpenAI Responses API with structured outputs",
+      "expect": "openai-api"
+    },
+    {
+      "prompt": "run llama locally with ollama and quantisation",
+      "expect": "local-llms-ollama"
+    },
+    {
+      "prompt": "store embeddings in pgvector and choose HNSW index",
+      "expect": "vector-databases"
+    },
+    {
+      "prompt": "get a second opinion review from codex and gemini on my diff",
+      "expect": "cross-model-review"
+    },
+    {
+      "prompt": "defend the agent against prompt injection from web pages",
+      "expect": "prompt-injection-defense"
+    },
+    {
+      "prompt": "add Langfuse tracing for tokens latency and cost of LLM calls",
+      "expect": "llm-observability"
+    },
+    {
+      "prompt": "build a real time voice agent with STT and TTS and barge-in",
+      "expect": "voice-agents"
+    },
+    {
+      "prompt": "support Kannada and Hindi speech to text with Sarvam",
+      "expect": "sarvam-indic-ai"
+    },
+    {
+      "prompt": "write a multi-stage Dockerfile that runs as non-root",
+      "expect": "docker-best-practices"
+    },
+    {
+      "prompt": "speed up our GitHub Actions CI with caching and pinned actions",
+      "expect": "ci-cd-pipelines"
+    },
+    {
+      "prompt": "zero downtime migration to rename a column on a huge postgres table",
+      "expect": "database-migrations"
+    },
+    {
+      "prompt": "this query is slow, run EXPLAIN ANALYZE and add an index",
+      "expect": "query-optimization"
+    },
+    {
+      "prompt": "nestjs ValidationPipe DTO guards and module structure",
+      "expect": "nestjs-patterns"
+    },
+    {
+      "prompt": "fastapi pydantic dependency injection async database session",
+      "expect": "fastapi-patterns"
+    },
+    {
+      "prompt": "audit this page for WCAG keyboard focus and contrast",
+      "expect": "accessibility"
+    },
+    {
+      "prompt": "improve LCP and CLS core web vitals",
+      "expect": "web-performance"
+    },
+    {
+      "prompt": "save the session summary so I can resume tomorrow",
+      "expect": "session-memory"
+    },
+    {
+      "prompt": "context window is full, prepare to compact without losing state",
+      "expect": "strategic-compact"
+    },
+    {
+      "prompt": "scan our agent config for leaked keys and unsafe MCP permissions",
+      "expect": "agent-security"
+    },
+    {
+      "prompt": "remove a leaked API key from git and rotate it",
+      "expect": "secrets-management"
+    },
+    {
+      "prompt": "write a conventional commit and rebase onto main",
+      "expect": "git-hygiene"
+    },
+    {
+      "prompt": "debug why this works locally but fails in CI",
+      "expect": "debugging-method"
+    },
+    {
+      "prompt": "our playwright end to end checkout test is flaky",
+      "expect": "flaky-test-triage"
+    },
+    {
+      "prompt": "write an architecture decision record comparing kafka and sqs",
+      "expect": "adr-writing"
+    },
+    {
+      "prompt": "write a README with quick start and features",
+      "expect": "readme-writing"
+    },
+    {
+      "prompt": "draft a LinkedIn launch post for my open source project",
+      "expect": "launch-content"
+    },
+    {
+      "prompt": "prepare a YC application and pitch deck outline",
+      "expect": "investor-materials"
+    },
+    {
+      "prompt": "format INR amounts with lakh crore grouping and translate the UI",
+      "expect": "i18n-l10n"
+    },
+    {
+      "prompt": "represent money as integer paise and avoid floating point rounding bugs",
+      "expect": "money-handling"
+    },
+    {
+      "prompt": "write pytest fixtures and parametrize tests for this module",
+      "expect": "python-testing"
+    },
+    {
+      "prompt": "table driven tests in go with t.Run and race detector",
+      "expect": "golang-testing"
+    },
+    {
+      "prompt": "test this react component with testing library and msw",
+      "expect": "react-testing"
+    },
+    {
+      "prompt": "vue 3 composition api composables and pinia store",
+      "expect": "vue-patterns"
+    },
+    {
+      "prompt": "flutter riverpod state management and go_router",
+      "expect": "flutter-patterns"
+    },
+    {
+      "prompt": "prisma migrate and relation queries without n+1",
+      "expect": "prisma-patterns"
+    },
+    {
+      "prompt": "ports and adapters architecture to isolate domain logic",
+      "expect": "hexagonal-architecture"
+    },
+    {
+      "prompt": "what is the blast radius of renaming this column and API",
+      "expect": "change-impact-analysis"
+    },
+    {
+      "prompt": "run several agents in parallel with git worktrees",
+      "expect": "worktree-parallel-agents"
+    },
+    {
+      "prompt": "should I parse these log lines with regex or an LLM",
+      "expect": "regex-vs-llm"
+    }
   ]
 }
