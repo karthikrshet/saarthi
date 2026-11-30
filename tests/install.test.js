@@ -84,3 +84,23 @@ test('setup --yes detects language packs from the project', () => {
   const m = JSON.parse(read(dir, '.saarthi/installed.json'));
   for (const p of ['typescript', 'nestjs', 'payments']) assert.ok(m.packs.includes(p), `missing pack ${p}`);
 });
+
+test('standard profile installs context modes and workflow playbooks into .saarthi', () => {
+  const dir = tmpProject();
+  cli(['install', '--target', 'claude', '--profile', 'standard'], dir);
+  assert.ok(fs.existsSync(path.join(dir, '.saarthi/contexts/review.md')));
+  assert.ok(fs.existsSync(path.join(dir, '.saarthi/workflows/feature.md')));
+  const show = cli(['workflow', 'show', 'feature'], dir);
+  assert.match(show.out, /\/plan/);
+  const minimal = tmpProject();
+  cli(['install', '--target', 'claude', '--profile', 'minimal'], minimal);
+  assert.ok(!fs.existsSync(path.join(minimal, '.saarthi/contexts')));
+});
+
+test('legacy shims install only with the legacy pack', () => {
+  const dir = tmpProject();
+  cli(['install', '--target', 'claude', '--profile', 'standard'], dir);
+  assert.ok(!fs.existsSync(path.join(dir, '.claude/commands/checkpoint.md')));
+  cli(['install', '--target', 'claude', '--profile', 'standard', '--pack', 'legacy'], dir);
+  assert.ok(fs.existsSync(path.join(dir, '.claude/commands/checkpoint.md')));
+});

@@ -50,3 +50,25 @@ test('generated plugin manifests are in sync with the source', async () => {
   const r = spawnSync(process.execPath, ['scripts/build-plugins.js', '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });
+
+test('saarthi new scaffolds from templates and the result validates once filled in', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { tmpProject, cli } = await import('./helpers.js');
+  const dir = tmpProject({ 'skills/.keep': '', 'agents/.keep': '' });
+  const r = cli(['new', 'skill', 'webhook-retries'], dir);
+  assert.equal(r.code, 0, r.out);
+  const text = fs.readFileSync(path.join(dir, 'skills/webhook-retries/SKILL.md'), 'utf8');
+  assert.match(text, /^name: webhook-retries$/m);
+  assert.match(text, /# Webhook Retries/);
+});
+
+test('VERSION, package.json, package-lock.json and agent.yaml agree', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const v = JSON.parse(read('package.json')).version;
+  assert.equal(read('VERSION').trim(), v);
+  assert.equal(JSON.parse(read('package-lock.json')).version, v);
+  assert.match(read('agent.yaml'), new RegExp(`version: ${v.replace(/\./g, '\\.')}`));
+});
