@@ -1,0 +1,33 @@
+name: Saarthi Shield
+description: Scan AI coding-agent configuration (Claude Code, Codex, Cursor, MCP, hooks) for leaked secrets, risky permissions and prompt injection.
+author: Karthik Rajesh Shet
+branding:
+  icon: shield
+  color: orange
+inputs:
+  path:
+    description: Directory to scan
+    default: .
+  fail-on:
+    description: Fail the step on findings at or above this severity (critical, high, medium, low). Empty = never fail.
+    default: high
+  sarif:
+    description: Path of the SARIF report to write (upload it with github/codeql-action/upload-sarif)
+    default: saarthi-shield.sarif
+outputs:
+  sarif:
+    description: Path of the SARIF report
+    value: ${{ inputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - name: Run Saarthi Shield
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        args=(scan --path "$SCAN_PATH" --sarif "$SARIF")
+        if [ -n "$FAIL_ON" ]; then args+=(--fail-on "$FAIL_ON"); fi
+        node "$GITHUB_ACTION_PATH/bin/saarthi.js" "${args[@]}"
