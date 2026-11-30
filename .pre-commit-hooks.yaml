@@ -1,0 +1,19 @@
+# Use from another repo's .pre-commit-config.yaml:
+#   - repo: https://github.com/karthikrshet/saarthi
+#     rev: v1.1.0
+#     hooks:
+#       - id: saarthi-shield
+- id: saarthi-shield
+  name: Saarthi Shield (agent config security scan)
+  description: Fails the commit if agent configs contain secrets, unsafe permissions or prompt injection.
+  entry: node bin/saarthi.js scan --fail-on high
+  language: node
+  pass_filenames: false
+  always_run: true
+- id: saarthi-validate
+  name: Saarthi catalog validation
+  description: For repos that author their own skills/agents with Saarthi's layout.
+  entry: node bin/saarthi.js validate --dir .
+  language: node
+  pass_filenames: false
+  files: ^(agents|skills|commands|rules)/
