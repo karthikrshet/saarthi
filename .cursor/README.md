@@ -35,6 +35,7 @@ Paths are relative to your project. Shared files (such as `AGENTS.md`) are chang
 | `.cursor/rules/<rule>.mdc` | files |
 | `.cursor/rules/<skill>.mdc` | files |
 | `.saarthi/hooks/_lib.cjs` | files |
+| `.saarthi/hooks/dev-server-guard.cjs` | files |
 | `.saarthi/hooks/format-on-edit.cjs` | files |
 | `.saarthi/hooks/guard-bash.cjs` | files |
 | `.saarthi/hooks/session-end.cjs` | files |

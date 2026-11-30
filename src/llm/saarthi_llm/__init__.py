@@ -7,4 +7,4 @@ Standard library only, so it runs anywhere Python 3.10+ runs.
 from .providers import PROVIDERS, Completion, LLMError, available_providers, complete, load_config
 
 __all__ = ["PROVIDERS", "Completion", "LLMError", "complete", "available_providers", "load_config"]
-__version__ = "1.1.0"
+__version__ = "1.2.0"

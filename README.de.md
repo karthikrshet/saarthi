@@ -18,11 +18,11 @@ Im Mahabharata kämpfte Krishna nicht selbst – er war Arjunas **Saarthi**, der
 
 | | |
 |---|---|
-| Agenten | <!--count:agents-->68<!--/count--> |
-| Skills | <!--count:skills-->149<!--/count--> |
-| Befehle | <!--count:commands-->86<!--/count--> |
-| Hooks | <!--count:hooks-->13<!--/count--> |
-| Regeln | <!--count:rules-->21<!--/count--> |
+| Agenten | <!--count:agents-->81<!--/count--> |
+| Skills | <!--count:skills-->174<!--/count--> |
+| Befehle | <!--count:commands-->102<!--/count--> |
+| Hooks | <!--count:hooks-->17<!--/count--> |
+| Regeln | <!--count:rules-->26<!--/count--> |
 | Unterstützte Tools | <!--count:harnesses-->20<!--/count--> |
 
 - **Sicherheits-Hooks:** blockieren `rm -rf /`, Force-Push auf `main` und API-Schlüssel in Dateien.

@@ -18,11 +18,11 @@ plan → test → implement → review → verify → remember → improve
 
 | | |
 |---|---|
-| 智能体 | <!--count:agents-->68<!--/count--> |
-| 技能 | <!--count:skills-->149<!--/count--> |
-| 斜杠命令 | <!--count:commands-->86<!--/count--> |
-| 钩子 | <!--count:hooks-->13<!--/count--> |
-| 规则 | <!--count:rules-->21<!--/count--> |
+| 智能体 | <!--count:agents-->81<!--/count--> |
+| 技能 | <!--count:skills-->174<!--/count--> |
+| 斜杠命令 | <!--count:commands-->102<!--/count--> |
+| 钩子 | <!--count:hooks-->17<!--/count--> |
+| 规则 | <!--count:rules-->26<!--/count--> |
 | 支持的工具 | <!--count:harnesses-->20<!--/count--> |
 
 - **安全钩子：** 阻止 `rm -rf /`、强制推送到 `main`、把 API 密钥写进文件。

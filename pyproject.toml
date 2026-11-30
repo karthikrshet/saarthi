@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "saarthi-llm"
-version = "1.1.0"
+version = "1.2.0"
 description = "Provider-neutral LLM client, cross-model code review and local dashboard for the Saarthi agent harness."
 readme = "src/llm/README.md"
 requires-python = ">=3.10"

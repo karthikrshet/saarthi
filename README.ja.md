@@ -18,11 +18,11 @@ plan → test → implement → review → verify → remember → improve
 
 | | |
 |---|---|
-| エージェント | <!--count:agents-->68<!--/count--> |
-| スキル | <!--count:skills-->149<!--/count--> |
-| スラッシュコマンド | <!--count:commands-->86<!--/count--> |
-| フック | <!--count:hooks-->13<!--/count--> |
-| ルール | <!--count:rules-->21<!--/count--> |
+| エージェント | <!--count:agents-->81<!--/count--> |
+| スキル | <!--count:skills-->174<!--/count--> |
+| スラッシュコマンド | <!--count:commands-->102<!--/count--> |
+| フック | <!--count:hooks-->17<!--/count--> |
+| ルール | <!--count:rules-->26<!--/count--> |
 | 対応ツール | <!--count:harnesses-->20<!--/count--> |
 
 - **安全フック：** `rm -rf /`、`main` への force-push、ファイルへの API キー書き込みをブロック。

@@ -1,6 +1,6 @@
 {
   "name": "saarthi-harness",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Agent harness performance system: agents, skills, commands, hooks, rules, memory, security shield and cost tracking for Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen and Antigravity.",
   "type": "module",
   "bin": {

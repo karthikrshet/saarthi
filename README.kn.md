@@ -18,11 +18,11 @@ plan → test → implement → review → verify → remember → improve
 
 | | |
 |---|---|
-| ಏಜೆಂಟ್‌ಗಳು | <!--count:agents-->68<!--/count--> |
-| ಸ್ಕಿಲ್‌ಗಳು | <!--count:skills-->149<!--/count--> |
-| ಕಮಾಂಡ್‌ಗಳು | <!--count:commands-->86<!--/count--> |
-| ಹುಕ್‌ಗಳು | <!--count:hooks-->13<!--/count--> |
-| ನಿಯಮಗಳು | <!--count:rules-->21<!--/count--> |
+| ಏಜೆಂಟ್‌ಗಳು | <!--count:agents-->81<!--/count--> |
+| ಸ್ಕಿಲ್‌ಗಳು | <!--count:skills-->174<!--/count--> |
+| ಕಮಾಂಡ್‌ಗಳು | <!--count:commands-->102<!--/count--> |
+| ಹುಕ್‌ಗಳು | <!--count:hooks-->17<!--/count--> |
+| ನಿಯಮಗಳು | <!--count:rules-->26<!--/count--> |
 | ಬೆಂಬಲಿತ ಟೂಲ್‌ಗಳು | <!--count:harnesses-->20<!--/count--> |
 
 - **ಸುರಕ್ಷತಾ ಹುಕ್‌ಗಳು:** `rm -rf /`, `main` ಗೆ force-push, ಫೈಲ್‌ಗಳಲ್ಲಿ API key ಬರೆಯುವುದನ್ನು ತಡೆಯುತ್ತವೆ.

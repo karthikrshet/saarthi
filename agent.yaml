@@ -4,7 +4,7 @@ kind: AgentHarness
 metadata:
   name: saarthi
   displayName: Saarthi
-  version: 1.1.0
+  version: 1.2.0
   description: The charioteer for your coding agents — agents, skills, commands, hooks, rules, memory, security shield and cost tracking.
   license: MIT
   author: Karthik Rajesh Shet

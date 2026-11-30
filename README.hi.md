@@ -21,11 +21,11 @@
 
 | घटक | संख्या |
 |---|---|
-| एजेंट्स (agents) | <!--count:agents-->68<!--/count--> |
-| स्किल्स (skills) | <!--count:skills-->149<!--/count--> |
-| कमांड्स (commands) | <!--count:commands-->86<!--/count--> |
-| हुक्स (hooks) | <!--count:hooks-->13<!--/count--> |
-| नियम (rules) | <!--count:rules-->21<!--/count--> |
+| एजेंट्स (agents) | <!--count:agents-->81<!--/count--> |
+| स्किल्स (skills) | <!--count:skills-->174<!--/count--> |
+| कमांड्स (commands) | <!--count:commands-->102<!--/count--> |
+| हुक्स (hooks) | <!--count:hooks-->17<!--/count--> |
+| नियम (rules) | <!--count:rules-->26<!--/count--> |
 | समर्थित टूल्स (harnesses) | <!--count:harnesses-->20<!--/count--> |
 
 - **सुरक्षा हुक्स:** `rm -rf /`, `main` पर force-push, फ़ाइलों में API keys लिखना — सब रोका जाता है।

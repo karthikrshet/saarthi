@@ -18,11 +18,11 @@ No Mahabharata, Krishna não lutou: foi o **saarthi** (cocheiro) de Arjuna — g
 
 | | |
 |---|---|
-| Agentes | <!--count:agents-->68<!--/count--> |
-| Skills | <!--count:skills-->149<!--/count--> |
-| Comandos | <!--count:commands-->86<!--/count--> |
-| Hooks | <!--count:hooks-->13<!--/count--> |
-| Regras | <!--count:rules-->21<!--/count--> |
+| Agentes | <!--count:agents-->81<!--/count--> |
+| Skills | <!--count:skills-->174<!--/count--> |
+| Comandos | <!--count:commands-->102<!--/count--> |
+| Hooks | <!--count:hooks-->17<!--/count--> |
+| Regras | <!--count:rules-->26<!--/count--> |
 | Ferramentas suportadas | <!--count:harnesses-->20<!--/count--> |
 
 - **Hooks de segurança:** bloqueiam `rm -rf /`, force-push na `main` e chaves de API gravadas em arquivos.

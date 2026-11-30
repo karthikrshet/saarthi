@@ -18,11 +18,11 @@ plan → test → implement → review → verify → remember → improve
 
 | | |
 |---|---|
-| ஏஜென்ட்கள் | <!--count:agents-->68<!--/count--> |
-| ஸ்கில்கள் | <!--count:skills-->149<!--/count--> |
-| கட்டளைகள் | <!--count:commands-->86<!--/count--> |
-| ஹூக்குகள் | <!--count:hooks-->13<!--/count--> |
-| விதிகள் | <!--count:rules-->21<!--/count--> |
+| ஏஜென்ட்கள் | <!--count:agents-->81<!--/count--> |
+| ஸ்கில்கள் | <!--count:skills-->174<!--/count--> |
+| கட்டளைகள் | <!--count:commands-->102<!--/count--> |
+| ஹூக்குகள் | <!--count:hooks-->17<!--/count--> |
+| விதிகள் | <!--count:rules-->26<!--/count--> |
 | ஆதரிக்கப்படும் கருவிகள் | <!--count:harnesses-->20<!--/count--> |
 
 - **பாதுகாப்பு ஹூக்குகள்:** `rm -rf /`, `main`-க்கு force-push, கோப்புகளில் API key எழுதுதல் ஆகியவற்றைத் தடுக்கின்றன.

@@ -30,7 +30,13 @@ for (const h of registry.hooks) {
   if (!ev) continue;
   (pluginHooks[ev.event] ||= []).push({
     ...(ev.matcher ? { matcher: ev.matcher } : {}),
-    hooks: [{ type: 'command', command: `node "\${CLAUDE_PLUGIN_ROOT}/hooks/${h.script}"`, timeout: h.timeout || 30 }],
+    hooks: [
+      {
+        type: 'command',
+        command: `node "\${CLAUDE_PLUGIN_ROOT}/hooks/${h.script}" --tier ${h.tier || 'standard'}`,
+        timeout: h.timeout || 30,
+      },
+    ],
   });
 }
 

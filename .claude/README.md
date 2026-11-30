@@ -35,8 +35,10 @@ Paths are relative to your project. Shared files (such as `AGENTS.md`) are chang
 | `.claude/skills/<skill>/SKILL.md` | files |
 | `.mcp.json` | merged keys |
 | `.saarthi/hooks/_lib.cjs` | files |
+| `.saarthi/hooks/config-protection.cjs` | files |
 | `.saarthi/hooks/context-guard.cjs` | files |
 | `.saarthi/hooks/debug-leftovers.cjs` | files |
+| `.saarthi/hooks/dev-server-guard.cjs` | files |
 | `.saarthi/hooks/format-on-edit.cjs` | files |
 | `.saarthi/hooks/guard-bash.cjs` | files |
 | `.saarthi/hooks/learn-instincts.cjs` | files |
@@ -46,6 +48,7 @@ Paths are relative to your project. Shared files (such as `AGENTS.md`) are chang
 | `.saarthi/hooks/secret-guard.cjs` | files |
 | `.saarthi/hooks/session-end.cjs` | files |
 | `.saarthi/hooks/session-start.cjs` | files |
+| `.saarthi/hooks/skill-tracker.cjs` | files |
 | `.saarthi/hooks/typecheck-nudge.cjs` | files |
 | `CLAUDE.md` | managed block |
 

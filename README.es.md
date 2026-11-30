@@ -18,11 +18,11 @@ En el Mahabharata, Krishna no luchó: fue el **saarthi** (auriga) de Arjuna, qui
 
 | | |
 |---|---|
-| Agentes | <!--count:agents-->68<!--/count--> |
-| Skills | <!--count:skills-->149<!--/count--> |
-| Comandos | <!--count:commands-->86<!--/count--> |
-| Hooks | <!--count:hooks-->13<!--/count--> |
-| Reglas | <!--count:rules-->21<!--/count--> |
+| Agentes | <!--count:agents-->81<!--/count--> |
+| Skills | <!--count:skills-->174<!--/count--> |
+| Comandos | <!--count:commands-->102<!--/count--> |
+| Hooks | <!--count:hooks-->17<!--/count--> |
+| Reglas | <!--count:rules-->26<!--/count--> |
 | Herramientas compatibles | <!--count:harnesses-->20<!--/count--> |
 
 - **Hooks de seguridad:** bloquean `rm -rf /`, force-push a `main` y claves de API escritas en archivos.
