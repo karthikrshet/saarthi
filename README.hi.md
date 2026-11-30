@@ -6,11 +6,11 @@
 
 **आपके AI कोडिंग एजेंट्स का सारथी।**
 
-[English](README.md) · हिन्दी
+[English](README.md) · हिन्दी · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [ಕನ್ನಡ](README.kn.md) · [தமிழ்](README.ta.md)
 
 </div>
 
-```
+```text
 योजना → टेस्ट → कोड → समीक्षा → सत्यापन → याद रखना → सुधार
 ```
 
@@ -23,10 +23,10 @@
 |---|---|
 | एजेंट्स (agents) | <!--count:agents-->68<!--/count--> |
 | स्किल्स (skills) | <!--count:skills-->149<!--/count--> |
-| कमांड्स (commands) | <!--count:commands-->84<!--/count--> |
+| कमांड्स (commands) | <!--count:commands-->86<!--/count--> |
 | हुक्स (hooks) | <!--count:hooks-->13<!--/count--> |
 | नियम (rules) | <!--count:rules-->21<!--/count--> |
-| समर्थित टूल्स (harnesses) | <!--count:harnesses-->11<!--/count--> |
+| समर्थित टूल्स (harnesses) | <!--count:harnesses-->20<!--/count--> |
 
 - **सुरक्षा हुक्स:** `rm -rf /`, `main` पर force-push, फ़ाइलों में API keys लिखना — सब रोका जाता है।
 - **मेमोरी:** हर सेशन का सारांश सेव होता है; बार-बार दी गई सलाह "instinct" बनकर याद रहती है।
