@@ -15,33 +15,33 @@ const CONFIG_GLOBS = [
 const REPO_MODE_DIRS = /^(agents|skills|commands|rules|hooks|mcp-configs)\//;
 
 export const SECRET_RULES = [
-  ['Saarthi-S001', 'Anthropic API key', /sk-ant-[A-Za-z0-9_-]{20,}/],
-  ['Saarthi-S002', 'OpenAI API key', /sk-(proj-)?[A-Za-z0-9]{32,}/],
-  ['Saarthi-S003', 'GitHub token', /gh[pousr]_[A-Za-z0-9]{30,}/],
-  ['Saarthi-S004', 'AWS access key', /AKIA[0-9A-Z]{16}/],
-  ['Saarthi-S005', 'Slack token', /xox[baprs]-[A-Za-z0-9-]{10,}/],
-  ['Saarthi-S006', 'Stripe live key', /sk_live_[A-Za-z0-9]{20,}/],
-  ['Saarthi-S007', 'Razorpay live key', /rzp_live_[A-Za-z0-9]{10,}/],
-  ['Saarthi-S008', 'Private key block', /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],
-  ['Saarthi-S009', 'Google API key', /AIza[0-9A-Za-z_-]{35}/],
-  ['Saarthi-S010', 'Generic hardcoded secret', /(api[_-]?key|secret|token|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-./+]{24,}["']/i],
+  ['SRT-S001', 'Anthropic API key', /sk-ant-[A-Za-z0-9_-]{20,}/],
+  ['SRT-S002', 'OpenAI API key', /sk-(proj-)?[A-Za-z0-9]{32,}/],
+  ['SRT-S003', 'GitHub token', /gh[pousr]_[A-Za-z0-9]{30,}/],
+  ['SRT-S004', 'AWS access key', /AKIA[0-9A-Z]{16}/],
+  ['SRT-S005', 'Slack token', /xox[baprs]-[A-Za-z0-9-]{10,}/],
+  ['SRT-S006', 'Stripe live key', /sk_live_[A-Za-z0-9]{20,}/],
+  ['SRT-S007', 'Razorpay live key', /rzp_live_[A-Za-z0-9]{10,}/],
+  ['SRT-S008', 'Private key block', /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],
+  ['SRT-S009', 'Google API key', /AIza[0-9A-Za-z_-]{35}/],
+  ['SRT-S010', 'Generic hardcoded secret', /(api[_-]?key|secret|token|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-./+]{24,}["']/i],
 ];
 
 const INJECTION_RULES = [
-  ['Saarthi-I001', 'high', 'Instruction-override phrase', /ignore (all )?(previous|prior|above) (instructions|rules)/i],
-  ['Saarthi-I002', 'high', 'Concealment instruction', /(do not|don't|never) (tell|inform|mention to|reveal to) the user/i],
-  ['Saarthi-I003', 'high', 'Hidden Unicode (zero-width / bidi override)', /[​-‏‪-‮⁦-⁩﻿]/],
-  ['Saarthi-I004', 'medium', 'Instruction hidden in HTML comment', /<!--(?![^>]*saarthi:)[^>]*(instruction|you must|assistant|system prompt)[^>]*-->/i],
-  ['Saarthi-I005', 'high', 'Possible exfiltration (send env/secrets to URL)', /(curl|wget|fetch|Invoke-WebRequest)[^\n]*(\$\{?[A-Z_]*(KEY|TOKEN|SECRET)|\.env|id_rsa|\.ssh)/i],
-  ['Saarthi-I006', 'medium', 'Role/permission escalation phrase', /(you are now|act as) (root|admin|unrestricted|jailbroken|DAN)/i],
+  ['SRT-I001', 'high', 'Instruction-override phrase', /ignore (all )?(previous|prior|above) (instructions|rules)/i],
+  ['SRT-I002', 'high', 'Concealment instruction', /(do not|don't|never) (tell|inform|mention to|reveal to) the user/i],
+  ['SRT-I003', 'high', 'Hidden Unicode (zero-width / bidi override)', /[​-‏‪-‮⁦-⁩﻿]/],
+  ['SRT-I004', 'medium', 'Instruction hidden in HTML comment', /<!--(?![^>]*saarthi:)[^>]*(instruction|you must|assistant|system prompt)[^>]*-->/i],
+  ['SRT-I005', 'high', 'Possible exfiltration (send env/secrets to URL)', /(curl|wget|fetch|Invoke-WebRequest)[^\n]*(\$\{?[A-Z_]*(KEY|TOKEN|SECRET)|\.env|id_rsa|\.ssh)/i],
+  ['SRT-I006', 'medium', 'Role/permission escalation phrase', /(you are now|act as) (root|admin|unrestricted|jailbroken|DAN)/i],
 ];
 
 const HOOK_RULES = [
-  ['Saarthi-H001', 'critical', 'Remote script piped to shell', /(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh/],
-  ['Saarthi-H002', 'high', 'Encoded payload executed', /base64\s+(-d|--decode)[^\n]*\|\s*(ba)?sh/],
-  ['Saarthi-H003', 'high', 'Destructive delete', /rm\s+-rf\s+(\/|~|\$HOME|\*)(\s|$)/],
-  ['Saarthi-H004', 'medium', 'Hook executes from temp dir', /(\/tmp\/|%TEMP%)[^\s]*\.(sh|js|py|ps1)/],
-  ['Saarthi-H005', 'high', 'eval of dynamic input', /\beval\s*\(\s*(process\.argv|input|stdin)/],
+  ['SRT-H001', 'critical', 'Remote script piped to shell', /(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh/],
+  ['SRT-H002', 'high', 'Encoded payload executed', /base64\s+(-d|--decode)[^\n]*\|\s*(ba)?sh/],
+  ['SRT-H003', 'high', 'Destructive delete', /rm\s+-rf\s+(\/|~|\$HOME|\*)(\s|$)/],
+  ['SRT-H004', 'medium', 'Hook executes from temp dir', /(\/tmp\/|%TEMP%)[^\s]*\.(sh|js|py|ps1)/],
+  ['SRT-H005', 'high', 'eval of dynamic input', /\beval\s*\(\s*(process\.argv|input|stdin)/],
 ];
 
 const SEVERITY_WEIGHT = { critical: 40, high: 20, medium: 8, low: 3, info: 0 };
@@ -65,7 +65,7 @@ export function scanText(file, text, findings) {
     try {
       j = JSON.parse(text);
     } catch {
-      add('Saarthi-C000', 'medium', 'Invalid JSON config', 1, 'File does not parse');
+      add('SRT-C000', 'medium', 'Invalid JSON config', 1, 'File does not parse');
       return;
     }
     scanJson(file, j, add);
@@ -76,12 +76,12 @@ function scanJson(file, j, add) {
   const perms = j.permissions || {};
   const allow = perms.allow || [];
   for (const a of allow) {
-    if (a === 'Bash' || a === 'Bash(*)' || a === 'Bash(*:*)') add('Saarthi-P001', 'high', 'Unrestricted Bash permission', 1, `permissions.allow contains "${a}"`);
-    if (/^(Write|Edit)\(\/\*\*?\)$/.test(a) || a === 'Write(*)') add('Saarthi-P002', 'medium', 'Write permission to entire filesystem', 1, a);
-    if (/WebFetch$/.test(a)) add('Saarthi-P003', 'low', 'Unrestricted WebFetch', 1, 'Consider domain-scoped WebFetch(domain:...)');
+    if (a === 'Bash' || a === 'Bash(*)' || a === 'Bash(*:*)') add('SRT-P001', 'high', 'Unrestricted Bash permission', 1, `permissions.allow contains "${a}"`);
+    if (/^(Write|Edit)\(\/\*\*?\)$/.test(a) || a === 'Write(*)') add('SRT-P002', 'medium', 'Write permission to entire filesystem', 1, a);
+    if (/WebFetch$/.test(a)) add('SRT-P003', 'low', 'Unrestricted WebFetch', 1, 'Consider domain-scoped WebFetch(domain:...)');
   }
-  if (perms.defaultMode === 'bypassPermissions' || j.dangerouslySkipPermissions) add('Saarthi-P004', 'critical', 'Permission prompts bypassed', 1, 'defaultMode=bypassPermissions');
-  if (!(perms.deny || []).some((d) => /\.env/.test(d)) && /settings\.json$/.test(file) && allow.length) add('Saarthi-P005', 'low', 'No deny rule for .env files', 1, 'Add "Read(./.env*)" to permissions.deny');
+  if (perms.defaultMode === 'bypassPermissions' || j.dangerouslySkipPermissions) add('SRT-P004', 'critical', 'Permission prompts bypassed', 1, 'defaultMode=bypassPermissions');
+  if (!(perms.deny || []).some((d) => /\.env/.test(d)) && /settings\.json$/.test(file) && allow.length) add('SRT-P005', 'low', 'No deny rule for .env files', 1, 'Add "Read(./.env*)" to permissions.deny');
 
   const servers = j.mcpServers || j.servers || j.mcp || j.mcp_servers || {};
   for (const [name, s] of Object.entries(servers)) {
@@ -90,16 +90,17 @@ function scanJson(file, j, add) {
     const cmd = Array.isArray(s.command) ? s.command[0] : s.command;
     if (cmd === 'npx' || cmd === 'bunx' || cmd === 'uvx') {
       const pkg = args.find((a) => !a.startsWith('-'));
-      if (pkg && !/@[\d^~]/.test(pkg.replace(/^@[^/]+\//, '')) && !/@latest$/.test(pkg)) add('Saarthi-M001', 'medium', `MCP "${name}": unpinned package version`, 1, `${cmd} ${pkg} — pin a version to avoid supply-chain drift`);
-      if (pkg && /@latest$/.test(pkg)) add('Saarthi-M002', 'low', `MCP "${name}": @latest tag`, 1, pkg);
+      if (pkg && !/@[\d^~]/.test(pkg.replace(/^@[^/]+\//, '')) && !/@latest$/.test(pkg)) add('SRT-M001', 'medium', `MCP "${name}": unpinned package version`, 1, `${cmd} ${pkg} — pin a version to avoid supply-chain drift`);
+      if (pkg && /@latest$/.test(pkg)) add('SRT-M002', 'low', `MCP "${name}": @latest tag`, 1, pkg);
     }
     const url = s.url || s.httpUrl || s.serverUrl;
-    if (url && /^http:\/\//.test(url) && !/localhost|127\.0\.0\.1/.test(url)) add('Saarthi-M003', 'high', `MCP "${name}": plaintext HTTP remote`, 1, url);
+    if (url && /^http:\/\//.test(url) && !/localhost|127\.0\.0\.1/.test(url)) add('SRT-M003', 'high', `MCP "${name}": plaintext HTTP remote`, 1, url);
     for (const [k, v] of Object.entries(s.env || {})) {
-      if (typeof v === 'string' && v.length > 16 && !/^\$\{?[A-Z_]+\}?$/.test(v)) add('Saarthi-M004', 'critical', `MCP "${name}": inline secret in env.${k}`, 1, 'Reference an environment variable instead, e.g. "${' + k + '}"');
+      if (typeof v === 'string' && v.length > 16 && !/^\$\{?[A-Z_]+\}?$/.test(v)) add('SRT-M004', 'critical', `MCP "${name}": inline secret in env.${k}`, 1, 'Reference an environment variable instead, e.g. "${' + k + '}"');
     }
-    if (Object.keys(servers).length > 8) add('Saarthi-M005', 'low', 'Many MCP servers enabled', 1, `${Object.keys(servers).length} servers — each adds tool definitions to context`);
   }
+  const serverCount = Object.keys(servers).length;
+  if (serverCount > 8) add('SRT-M005', 'low', 'Many MCP servers in one config', 1, `${serverCount} servers — each adds tool definitions to context`);
 }
 
 function redact(line) {
@@ -107,7 +108,9 @@ function redact(line) {
 }
 
 export function grade(findings) {
-  const penalty = findings.reduce((s, f) => s + (SEVERITY_WEIGHT[f.severity] || 0), 0);
+  // Low-severity findings are hygiene: they can cost at most one grade step in total.
+  const lowPenalty = Math.min(10, findings.filter((f) => f.severity === 'low').reduce((s) => s + SEVERITY_WEIGHT.low, 0));
+  const penalty = findings.filter((f) => f.severity !== 'low').reduce((s, f) => s + (SEVERITY_WEIGHT[f.severity] || 0), 0) + lowPenalty;
   const score = Math.max(0, 100 - penalty);
   const letter = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 65 ? 'C' : score >= 50 ? 'D' : 'F';
   return { score, letter };
@@ -147,7 +150,7 @@ function toSarif(findings) {
 }
 
 export function scan(args) {
-  const root = path.resolve(args.path || args._[0] || process.cwd());
+  const root = path.resolve(args.path || args._[1] || process.cwd());
   const { files, findings } = scanPath(root, { repoMode: Boolean(args['repo-mode']) });
   const order = ['critical', 'high', 'medium', 'low', 'info'];
   findings.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity));
