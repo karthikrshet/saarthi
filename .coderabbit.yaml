@@ -1,0 +1,27 @@
+# AI code review settings for CodeRabbit on pull requests.
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!hooks/hooks.json"
+    - "!.claude-plugin/**"
+    - "!.codex-plugin/**"
+    - "!.agents/plugins/**"
+    - "!package-lock.json"
+  path_instructions:
+    - path: "src/**"
+      instructions: "Zero runtime dependencies. Every behaviour change needs a test in tests/. Check that install/uninstall stay reversible."
+    - path: "hooks/scripts/**"
+      instructions: "CommonJS only, no dependencies, must finish in under a second, must never print secrets."
+    - path: "skills/**/SKILL.md"
+      instructions: "The description decides triggering: it must state what the skill does and when to use it. Flag vague or overlapping descriptions."
+    - path: "rules/**"
+      instructions: "Rules load on every turn in user projects. Flag anything longer than ~15 lines or that belongs in a skill."
+chat:
+  auto_reply: true
