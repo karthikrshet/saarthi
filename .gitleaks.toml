@@ -1,0 +1,13 @@
+title = "Saarthi gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures build fake keys at runtime; detection rules document key formats."
+paths = [
+  '''tests/''',
+  '''hooks/scripts/secret-guard\.cjs''',
+  '''hooks/scripts/mcp-guard\.cjs''',
+  '''src/commands/scan\.js''',
+]

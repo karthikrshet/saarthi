@@ -1,0 +1,4 @@
+# Fake credentials used on purpose to test Saarthi Shield and the secret-guard hook.
+# Format: <commit>:<file>:<rule>:<line> or a fingerprint. Keep this list short and justified.
+tests/hooks.test.js:generic-api-key
+tests/shield.test.js:generic-api-key
