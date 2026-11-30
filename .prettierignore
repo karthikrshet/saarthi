@@ -1,0 +1,7 @@
+*.md
+hooks/hooks.json
+.claude-plugin/
+.codex-plugin/
+.agents/
+.mcp.json
+package-lock.json
