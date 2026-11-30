@@ -16,6 +16,7 @@ npx saarthi-harness install --profile standard --pack typescript,payments --targ
 ## 2. Check the install
 
 ```bash
+npx saarthi-harness status     # one-screen overview
 npx saarthi-harness doctor     # files present, no duplicate installs
 npx saarthi-harness scan       # Saarthi Shield grade for your agent config
 npx saarthi-harness budget     # per-turn context cost per harness

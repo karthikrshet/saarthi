@@ -42,7 +42,7 @@ the parts that matter with hooks:
 |---|---|
 | **Plan before code** | `planner` and `architect` agents, `/plan`, `/multi-plan` |
 | **Test-driven by default** | `tdd-guide` agent, `tdd-workflow` skill, `/tdd`, a stop-hook that asks for verification |
-| **Fresh-context review** | `code-reviewer`, `security-reviewer` and 12 language reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
+| **Fresh-context review** | `code-reviewer`, `security-reviewer` and 19 language and framework reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
 | **Memory that compounds** | Session summaries, resume, and *instincts* — corrections that gain confidence each time they repeat |
 | **Guardrails** | Hooks block `rm -rf /`, force-pushes to `main`, `curl \| sh`, secrets in files, edits to `.env` and lockfiles |
 | **Saarthi Shield** | Scans your agent config for leaked keys, risky permissions, unpinned MCP servers and prompt injection (SARIF for GitHub code scanning) |
@@ -55,11 +55,11 @@ the parts that matter with hooks:
 
 | Component | Count | Highlights |
 |---|---|---|
-| Agents | <!--count:agents-->68<!--/count--> | planner, architect, tdd-guide, code-reviewer, security-reviewer, verifier, debugger, payments-integrator, mcp-server-builder, rag-engineer, cross-model-reviewer, 12 language reviewers |
-| Skills | <!--count:skills-->149<!--/count--> | TDD, verification loop, security, API/DB design, frontend, DevOps, **AI integrations** (Claude, OpenAI, Gemini, Azure OpenAI, Bedrock, Ollama, Groq, Sarvam, Vercel AI SDK, LangGraph, CrewAI, LlamaIndex, vector DBs, voice agents), **payments & India fintech** (Razorpay/Stripe/PhonePe, UPI AutoPay, GST, ledgers), content and business |
-| Commands | <!--count:commands-->86<!--/count--> | `/plan` `/tdd` `/code-review` `/verify` `/ship` `/build-fix` `/multi-review` `/save-session` `/resume-session` `/context-budget` `/security-scan` `/pay-integrate` `/mcp-new` … |
-| Hooks | <!--count:hooks-->13<!--/count--> | guard-bash, secret-guard, protect-files, mcp-guard, format-on-edit, debug-leftovers, typecheck-nudge, session-start, session-end, learn-instincts, pre-compact, context-guard, notify |
-| Rules | <!--count:rules-->21<!--/count--> in <!--count:rule-packs-->16<!--/count--> packs | Short always-on standards: `common` plus TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP, Ruby, Swift, NestJS, frontend, backend, DevOps, AI, payments |
+| Agents | <!--count:agents-->81<!--/count--> | planner, architect, tdd-guide, code-reviewer, security-reviewer, verifier, debugger, payments-integrator, mcp-server-builder, rag-engineer, cross-model-reviewer, code-simplifier, silent-failure-hunter, 19 language and framework reviewers |
+| Skills | <!--count:skills-->174<!--/count--> | TDD, verification loop, security, API/DB design, frontend, DevOps, **AI integrations** (Claude, OpenAI, Gemini, Azure OpenAI, Bedrock, Ollama, Groq, Sarvam, Vercel AI SDK, LangGraph, CrewAI, LlamaIndex, vector DBs, voice agents), **payments & India fintech** (Razorpay/Stripe/PhonePe, UPI AutoPay, GST, ledgers), content and business |
+| Commands | <!--count:commands-->102<!--/count--> | `/plan` `/tdd` `/code-review` `/verify` `/ship` `/build-fix` `/multi-review` `/save-session` `/resume-session` `/context-budget` `/security-scan` `/pay-integrate` `/mcp-new` … |
+| Hooks | <!--count:hooks-->17<!--/count--> | guard-bash, secret-guard, protect-files, mcp-guard, config-protection, dev-server-guard, format-on-edit, debug-leftovers, typecheck-nudge, session-start, session-end, learn-instincts, skill-tracker, pre-compact, context-guard, notify, push-review-gate (opt-in) |
+| Rules | <!--count:rules-->26<!--/count--> in <!--count:rule-packs-->21<!--/count--> packs | Short always-on standards: `common` plus TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP, Ruby, Swift, NestJS, frontend, backend, DevOps, AI, payments |
 | MCP servers | <!--count:mcp-servers-->13<!--/count--> | `chrome-devtools` by default; opt-in GitHub, Context7, Playwright, Postgres, Sentry, Linear, Supabase, Razorpay, Stripe, Vercel… |
 | Context modes | <!--count:contexts-->7<!--/count--> | `/mode dev` `review` `research` `debug` `incident` `teach` `ship` |
 | Workflow playbooks | <!--count:workflows-->9<!--/count--> | `/workflow feature` `bugfix` `refactor` `release` `security-audit` `payment-integration` `llm-feature` … |
@@ -124,8 +124,8 @@ npx saarthi-harness install --profile standard --pack typescript,nestjs,payments
 | `full` | Every component and rule pack | Exploring, or large polyglot repos |
 | `research` | Research, writing, product and business workflows | Non-coding sessions |
 
-Add packs for your stack: `typescript` `python` `golang` `rust` `java` `csharp` `php` `ruby` `swift` `nestjs`
-`frontend` `backend` `database` `mobile` `devops` `data-ml` `ai-agents` `payments` `content` `business` `i18n`,
+Add packs for your stack: `typescript` `python` `golang` `rust` `java` `csharp` `php` `ruby` `swift` `cpp` `nestjs` `react` `vue` `angular` `flutter`
+`frontend` `backend` `database` `mobile` `devops` `data-ml` `ai-agents` `payments` `content` `business` `i18n` `strict` `legacy` `modes`,
 plus `mcp-github` `mcp-context7` `mcp-playwright` `mcp-postgres` `mcp-sentry` `mcp-linear` `mcp-supabase`
 `mcp-razorpay` `mcp-stripe` `mcp-vercel` `mcp-thinking` `mcp-memory`. Browse everything with `saarthi catalog`.
 
@@ -134,6 +134,7 @@ plus `mcp-github` `mcp-context7` `mcp-playwright` `mcp-postgres` `mcp-sentry` `m
 ```text
 saarthi setup                         guided install
 saarthi install --profile <p> --pack a,b --target a,b [--scope user] [--only skills,agents] [--dry-run]
+saarthi status                        one-screen overview: install, health, budget, shield, memory
 saarthi list-installed [--files]      what Saarthi installed here
 saarthi doctor [--verbose]            missing/modified files, duplicate installs, versions
 saarthi repair [--force]              restore and update to the current version
@@ -143,6 +144,8 @@ saarthi scan [path] [--sarif] [--fail-on high]   Saarthi Shield
 saarthi budget [--harness claude]                per-turn context cost per harness
 saarthi cost [--since 7d] [--by day|model|project]   tokens and $ from Claude Code transcripts
 
+saarthi hooks list | enable <id> | disable <id> | profile <minimal|standard|strict>
+saarthi skills stats [--days 30]                 which installed skills are actually used
 saarthi memory list|add|forget|prune|promote|sessions|export|import
 saarthi catalog [query] [--kind skills] [--tag security]
 saarthi new <agent|skill|command|rule> <name>
@@ -261,12 +264,26 @@ Each harness folder in this repository (for example [`.kimi/`](.kimi/README.md) 
 
 The installer prints these limits for the targets you choose.
 
+## Hook profiles and the status line
+
+```bash
+saarthi hooks profile minimal      # only safety + memory hooks run (fast, quiet)
+saarthi hooks profile standard     # default
+saarthi hooks disable format-on-edit
+SAARTHI_HOOK_PROFILE=minimal claude   # one-off override for a session
+saarthi install --target claude --statusline
+```
+
+The status line shows `model · project (branch) · ctx 48k · $1.20 · 6 instincts` and is never installed over a
+status line you already have.
+
 ## Configuration
 
 Optional `.saarthi/config.json` in your project:
 
 ```json
 {
+  "hookProfile": "standard",
   "disabledHooks": ["format-on-edit"],
   "blockedCommands": ["prisma migrate reset", "rails db:drop"],
   "protectedPaths": ["^migrations/applied/"],
