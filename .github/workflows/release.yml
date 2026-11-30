@@ -1,8 +1,12 @@
 name: Release
 
+# Releases are cut from main: bump VERSION (and package.json) and push. If no GitHub release exists
+# for that version yet, this workflow verifies, tags, publishes the release and (with NPM_TOKEN) npm.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: [VERSION, .github/workflows/release.yml]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,29 +15,42 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - name: Verify
-        run: npm run check
-      - name: Tag matches package version
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
-      - name: Release notes from CHANGELOG
+      - name: Resolve version
+        id: v
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="$(cat VERSION)"
+          test "$version" = "$(node -p 'require("./package.json").version')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify
+        if: steps.v.outputs.exists == 'false'
+        run: npm run check
+      - name: Release notes from CHANGELOG
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          version="${{ steps.v.outputs.version }}"
           awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ && on {exit} on' CHANGELOG.md > notes.md
           test -s notes.md || echo "See CHANGELOG.md" > notes.md
       - name: Package tarball
+        if: steps.v.outputs.exists == 'false'
         run: npm pack
-      - name: GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --title "Saarthi $GITHUB_REF_NAME" --notes-file notes.md saarthi-harness-*.tgz
+      - name: GitHub release (creates the tag)
+        if: steps.v.outputs.exists == 'false'
+        run: gh release create "v${{ steps.v.outputs.version }}" --target "$GITHUB_SHA" --title "Saarthi v${{ steps.v.outputs.version }}" --notes-file notes.md saarthi-harness-*.tgz
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Publish to npm (skipped until NPM_TOKEN is configured)
-        if: env.NODE_AUTH_TOKEN != ''
+        if: steps.v.outputs.exists == 'false' && env.NPM_TOKEN != ''
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

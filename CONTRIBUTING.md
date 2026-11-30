@@ -38,3 +38,9 @@ npm run test:py         # Python package tests (if you touched src/llm)
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(skills): add webhook-retries skill`).
 One component per commit is ideal.
+
+## Releasing (maintainers)
+
+1. Bump the version in `VERSION`, `package.json`, `pyproject.toml`, `agent.yaml` and `src/llm/saarthi_llm/__init__.py`; run `npm install --package-lock-only` and `npm run build:plugins`.
+2. Move the `Unreleased` notes in `CHANGELOG.md` under the new version heading.
+3. Push to `main`. The Release workflow verifies everything, creates the `vX.Y.Z` tag and GitHub release with the npm tarball attached, and publishes to npm when the `NPM_TOKEN` secret is set.
