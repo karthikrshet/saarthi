@@ -19,18 +19,23 @@
     "manifests",
     "schemas",
     "evals",
+    "assets/logo.png",
     "README.md",
-    "LICENSE"
+    "README.hi.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.js",
     "validate": "node bin/saarthi.js validate",
-    "scan:self": "node bin/saarthi.js scan --path . --repo-mode",
+    "eval": "node bin/saarthi.js eval",
+    "build:plugins": "node scripts/build-plugins.js",
     "stats": "node scripts/stats.js",
-    "readme:counts": "node scripts/stats.js --write"
+    "readme:counts": "node scripts/stats.js --write",
+    "scan:self": "node bin/saarthi.js scan --path . --repo-mode"
   },
   "keywords": [
     "ai-agents",
