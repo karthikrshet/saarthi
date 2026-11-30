@@ -1,0 +1,16 @@
+---
+description: Review Python changes for idioms, correctness and safety
+argument-hint: "[files|base-branch]"
+tags: [python, review]
+---
+
+Target: $ARGUMENTS
+
+Delegate the heavy lifting to the **python-reviewer** agent.
+
+1. Collect changed files for this language
+2. Run the language linters and tests
+3. Review with the checklist
+4. Report findings by severity
+
+List findings only; do not edit unless asked.
