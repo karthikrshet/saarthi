@@ -1,0 +1,13 @@
+# package.json "files" is the allowlist; this file is a second guard against leaks.
+.env
+.env.*
+!.env.example
+.saarthi/
+tests/
+docs/
+docker/
+integrations/
+python/
+src/llm/
+*.sarif
+*.log
