@@ -36,7 +36,7 @@ for (const e of entries) {
 }
 if (!userTexts.length) process.exit(0);
 const cwd = input.cwd || process.cwd();
-const relp = (p) => path.relative(cwd, p) || p;
+const relp = (p) => (path.relative(cwd, p) || p).split(path.sep).join('/');
 const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 16);
 const md = [
   `# Session ${stamp}`,
