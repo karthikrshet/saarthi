@@ -30,11 +30,10 @@ npm test
 ## Before you open a PR
 
 ```bash
-npm run validate        # schema + naming + references
-npm run eval            # trigger evals ≥ 80%, collision report
-npm test                # full suite incl. install/uninstall for every harness
-npm run build:plugins   # regenerate plugin manifests
-npm run readme:counts   # refresh counts in READMEs
+npm run build:plugins && npm run build:docs && npm run readme:counts   # regenerate derived files
+npm run check           # validate + trigger evals + tests + generated-file checks
+npm run lint            # ESLint, Prettier, markdownlint
+npm run test:py         # Python package tests (if you touched src/llm)
 ```
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(skills): add webhook-retries skill`).
