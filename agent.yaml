@@ -1,0 +1,38 @@
+# Machine-readable description of this repository for agent tooling and registries.
+apiVersion: saarthi/v1
+kind: AgentHarness
+metadata:
+  name: saarthi
+  displayName: Saarthi
+  version: 1.1.0
+  description: The charioteer for your coding agents — agents, skills, commands, hooks, rules, memory, security shield and cost tracking.
+  license: MIT
+  author: Karthik Rajesh Shet
+  homepage: https://github.com/karthikrshet/saarthi
+spec:
+  entrypoints:
+    cli: bin/saarthi.js
+    python: src/llm
+    dashboard: saarthi_dashboard.py
+  sources:
+    agents: agents/
+    skills: skills/
+    commands: commands/
+    rules: rules/
+    hooks: hooks/registry.json
+    mcp: mcp-configs/
+    contexts: contexts/
+    workflows: workflows/
+    profiles: manifests/profiles.json
+  plugins:
+    claude: .claude-plugin/plugin.json
+    codex: .codex-plugin/plugin.json
+  install:
+    npm: npx saarthi-harness setup
+    claude: /plugin install saarthi --marketplace karthikrshet/saarthi
+    codex: codex plugin marketplace add karthikrshet/saarthi
+  workflow: [plan, test, implement, review, verify, remember, improve]
+  safety:
+    runtimeDependencies: 0
+    telemetry: none
+    networkCalls: none (CLI); provider APIs only when src/llm is used explicitly
