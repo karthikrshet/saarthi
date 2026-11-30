@@ -135,3 +135,56 @@ test('mcp-guard blocks secrets in MCP arguments', () => {
   const r = hook('mcp-guard', { tool_name: 'mcp__github__create_issue', tool_input: { body: `token ghp_${'a'.repeat(36)}` } }, dir);
   assert.equal(r.code, 2);
 });
+
+test('config-protection blocks weakening linters and type checkers', () => {
+  const dir = tmpProject();
+  assert.equal(hook('config-protection', write('tsconfig.json', '{ "compilerOptions": { "strict": false } }'), dir).code, 2);
+  assert.equal(
+    hook('config-protection', write('eslint.config.js', "export default [{ rules: { 'no-unused-vars': 'off' } }]"), dir).code,
+    2,
+  );
+  assert.equal(hook('config-protection', write('src/a.ts', '// @ts-nocheck\nexport const a = 1;'), dir).code, 2);
+  assert.equal(hook('config-protection', write('src/a.test.ts', "it.skip('x', () => {})"), dir).code, 2);
+  assert.equal(hook('config-protection', write('tsconfig.json', '{ "compilerOptions": { "strict": true } }'), dir).code, 0);
+  assert.equal(hook('config-protection', write('src/a.ts', 'export const a = 1;'), dir).code, 0);
+});
+
+test('dev-server-guard blocks foreground dev servers but allows background ones', () => {
+  const dir = tmpProject();
+  assert.equal(hook('dev-server-guard', bash('npm run dev'), dir).code, 2);
+  assert.equal(hook('dev-server-guard', bash('python manage.py runserver'), dir).code, 2);
+  assert.equal(hook('dev-server-guard', bash('npm run dev > dev.log 2>&1 &'), dir).code, 0);
+  assert.equal(
+    hook('dev-server-guard', { tool_name: 'Bash', tool_input: { command: 'npm run dev', run_in_background: true } }, dir).code,
+    0,
+  );
+  assert.equal(hook('dev-server-guard', bash('npm run build'), dir).code, 0);
+});
+
+test('hook tiers follow the hook profile', () => {
+  const dir = tmpProject({ '.saarthi/config.json': { hookProfile: 'minimal' } });
+  // a standard-tier hook is skipped under the minimal profile
+  assert.equal(hook('dev-server-guard', bash('npm run dev'), dir, ['--tier', 'standard']).code, 0);
+  // a minimal-tier hook still runs
+  assert.equal(hook('guard-bash', bash('rm -rf /'), dir, ['--tier', 'minimal']).code, 2);
+});
+
+test('push-review-gate pauses the first unreviewed push only', () => {
+  const dir = tmpProject();
+  const transcript = path.join(dir, 't.jsonl');
+  fs.writeFileSync(transcript, '{}\n');
+  const push = { ...bash('git push origin feature/x'), transcript_path: transcript, session_id: 's1' };
+  assert.equal(hook('push-review-gate', push, dir).code, 2);
+  assert.equal(hook('push-review-gate', push, dir).code, 0);
+  const reviewed = tmpProject();
+  const t2 = path.join(reviewed, 't.jsonl');
+  fs.writeFileSync(t2, '{"name":"Task","input":{"subagent_type":"code-reviewer"}}\n');
+  assert.equal(hook('push-review-gate', { ...bash('git push'), transcript_path: t2, session_id: 's2' }, reviewed).code, 0);
+});
+
+test('skill-tracker records skill usage', () => {
+  const dir = tmpProject();
+  hook('skill-tracker', { tool_name: 'Skill', tool_input: { skill: 'saarthi:tdd-workflow' }, session_id: 's' }, dir);
+  const line = JSON.parse(fs.readFileSync(path.join(dir, '.saarthi/cache/skills.jsonl'), 'utf8').trim());
+  assert.equal(line.skill, 'tdd-workflow');
+});
