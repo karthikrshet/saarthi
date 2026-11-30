@@ -1,0 +1,5 @@
+{
+  "_comment": "USD per million tokens: [input, output, cache write, cache read]. Use with SAARTHI_PRICES=examples/prices.json",
+  "sonnet": [3, 15, 3.75, 0.3],
+  "haiku": [1, 5, 1.25, 0.1]
+}

@@ -1,0 +1,7 @@
+{
+  "disabledHooks": [],
+  "blockedCommands": ["prisma migrate reset", "rails db:drop", "dropdb"],
+  "protectedPaths": ["^db/migrations/.*\\.sql$"],
+  "deniedMcpServers": [],
+  "contextWarnTokens": 120000
+}

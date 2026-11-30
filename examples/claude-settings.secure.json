@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "WebFetch(domain:docs.anthropic.com)"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(**/*.pem)", "Read(**/id_rsa*)"]
+  }
+}
