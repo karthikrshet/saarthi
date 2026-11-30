@@ -134,6 +134,7 @@ export async function repair(args) {
     target: m.targets.join(','),
     scope: m.scope,
     only: (m.only || []).join(',') || undefined,
+    statusline: m.statusline,
   });
 }
 

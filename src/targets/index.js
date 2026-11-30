@@ -49,8 +49,9 @@ function hookScriptOps(sel, catalogRoot) {
 
 function hookCmd(h, ctx, envVar) {
   const file = `${STATE_DIR}/hooks/${path.basename(h.script)}`;
-  if (ctx.scope === 'user') return `node "${path.join(ctx.base, file)}"`;
-  return envVar ? `node "$${envVar}/${file}"` : `node ${file}`;
+  const tier = ` --tier ${h.tier || 'standard'}`;
+  if (ctx.scope === 'user') return `node "${path.join(ctx.base, file)}"${tier}`;
+  return envVar ? `node "$${envVar}/${file}"${tier}` : `node ${file}${tier}`;
 }
 
 function agentIndex(sel, { skills = true } = {}) {
@@ -162,6 +163,25 @@ export const TARGETS = {
         for (const [event, items] of Object.entries(byEvent)) {
           ops.push({ type: 'json-array', path: `${root}/settings.json`, pointer: ['hooks', event], items });
         }
+      }
+      if (ctx.statusline) {
+        ops.push({
+          type: 'file',
+          path: `${STATE_DIR}/hooks/statusline.cjs`,
+          content: fs.readFileSync(path.join(ctx.catalogRoot, 'hooks', 'scripts', 'statusline.cjs')),
+          mode: 0o755,
+        });
+        const cmd =
+          ctx.scope === 'user'
+            ? `node "${path.join(ctx.base, STATE_DIR, 'hooks', 'statusline.cjs')}"`
+            : `node "$CLAUDE_PROJECT_DIR/${STATE_DIR}/hooks/statusline.cjs"`;
+        ops.push({
+          type: 'json',
+          path: `${root}/settings.json`,
+          pointer: [],
+          key: 'statusLine',
+          value: { type: 'command', command: cmd, padding: 0 },
+        });
       }
       if (ctx.scope !== 'user') {
         for (const [id, cfg] of Object.entries(sel.mcp))

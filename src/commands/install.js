@@ -46,6 +46,14 @@ export async function install(args, { quiet = false } = {}) {
   if (scope === 'user' && targets.some((t) => t !== 'claude'))
     throw new Error('--scope user is supported for the claude target only. Use project scope for other harnesses.');
 
+  if (args.statusline && targets.includes('claude')) {
+    const settingsPath = path.join(base, '.claude', 'settings.json');
+    const existing = readJSON(settingsPath, {})?.statusLine;
+    if (existing && !JSON.stringify(existing).includes('statusline.cjs') && !args.force) {
+      log.warn('A status line is already configured in .claude/settings.json; keeping yours (use --force to replace it).');
+      args = { ...args, statusline: false };
+    }
+  }
   const only = list(args.only);
   const sel = select(catalog, profiles, { profile, packs, only: only.length ? only : null });
   const previous = loadManifest(base);
@@ -55,7 +63,8 @@ export async function install(args, { quiet = false } = {}) {
   }
 
   const ops = [];
-  for (const t of targets) ops.push(...TARGETS[t].render(sel, { base, scope, catalogRoot: PKG_ROOT }));
+  for (const t of targets)
+    ops.push(...TARGETS[t].render(sel, { base, scope, catalogRoot: PKG_ROOT, statusline: Boolean(args.statusline) }));
   ops.push(...sharedOps(sel));
 
   const dryRun = Boolean(args['dry-run']);
@@ -71,7 +80,7 @@ export async function install(args, { quiet = false } = {}) {
         removeEntries(stale, { base });
       }
     }
-    saveManifest(base, newManifest({ profile, packs, targets, scope, entries, only }));
+    saveManifest(base, { ...newManifest({ profile, packs, targets, scope, entries, only }), statusline: Boolean(args.statusline) });
     ensureGitignore(base, scope);
   }
 
