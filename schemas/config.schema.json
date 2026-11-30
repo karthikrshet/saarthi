@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/karthikrshet/saarthi/schemas/config.schema.json",
+  "title": "Saarthi project config (.saarthi/config.json)",
+  "type": "object",
+  "properties": {
+    "disabledHooks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Hook IDs from hooks/registry.json to skip in this project."
+    },
+    "blockedCommands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Extra regular expressions blocked by guard-bash."
+    },
+    "protectedPaths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Regular expressions for paths protect-files refuses to edit."
+    },
+    "deniedMcpServers": { "type": "array", "items": { "type": "string" }, "description": "MCP server names mcp-guard blocks." },
+    "contextWarnTokens": { "type": "integer", "minimum": 10000, "description": "context-guard warns above this transcript size." },
+    "budget": { "type": "object" },
+    "memory": { "type": "object" },
+    "llm": { "type": "object" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/config.schema.json",
+  "_comment": "Defaults for .saarthi/config.json (project) — copy only the keys you want to change.",
+  "disabledHooks": [],
+  "blockedCommands": [],
+  "protectedPaths": [],
+  "deniedMcpServers": [],
+  "contextWarnTokens": 120000,
+  "budget": { "limitTokens": 200000, "warnPercent": 7, "errorPercent": 15 },
+  "memory": { "sessionsToKeep": 30, "instinctInjectMinConfidence": 0.5, "promoteMinConfidence": 0.8 },
+  "llm": {
+    "_comment": "Used by the Python client in src/llm (cross-model review). Model IDs change often: override with SAARTHI_*_MODEL env vars.",
+    "providers": {
+      "anthropic": { "model": "claude-sonnet-5-5", "env": "ANTHROPIC_API_KEY" },
+      "openai": { "model": "gpt-5", "env": "OPENAI_API_KEY" },
+      "gemini": { "model": "gemini-2.5-pro", "env": "GEMINI_API_KEY" },
+      "ollama": { "model": "qwen2.5-coder:14b", "baseUrl": "http://localhost:11434" }
+    },
+    "timeoutSeconds": 120,
+    "maxOutputTokens": 4096
+  }
+}
