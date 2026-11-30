@@ -2,21 +2,51 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { c, log, walk, readText, estimateTokens, table, homeDir, exists, parseFrontmatter, rel } from '../lib/util.js';
 import { resolveBase } from './install.js';
+import { loadManifest } from '../lib/apply.js';
 
 /**
- * Context budget: estimates what each harness loads on every turn (always-on rules + memory files,
- * agent/skill/command descriptions, MCP tool schemas) and flags the heaviest items.
+ * Context budget: estimates what each harness loads on every turn — always-on rules and memory
+ * files, agent/skill/command descriptions, and MCP tool schemas — and flags the heaviest items.
+ * Each harness only reads its own files, so totals are reported per harness.
  */
-export function budget(args) {
-  const base = resolveBase(args);
-  const limit = Number(args.limit || 200000);
+const MCP_TOKENS_PER_SERVER = 6000; // ~10–20 tools × 300–600 tokens of schema each
+
+const HARNESS_LAYOUT = {
+  claude: { memory: ['CLAUDE.md', '.claude/CLAUDE.md'], descriptions: { '.claude/agents': 'agents', '.claude/skills': 'skills', '.claude/commands': 'commands' }, mcp: ['.mcp.json'] },
+  codex: { memory: ['AGENTS.md'], descriptions: { '.codex/skills': 'skills' }, mcpToml: '.codex/config.toml' },
+  cursor: { ruleDirs: ['.cursor/rules'], mcp: ['.cursor/mcp.json'] },
+  opencode: { memory: ['AGENTS.md'], descriptions: { '.opencode/agent': 'agents', '.opencode/skill': 'skills', '.opencode/command': 'commands' }, mcp: ['opencode.json'] },
+  gemini: { memory: ['GEMINI.md'], mcp: ['.gemini/settings.json'] },
+  qwen: { memory: ['QWEN.md'], mcp: ['.qwen/settings.json'] },
+  copilot: { memory: ['.github/copilot-instructions.md'], ruleDirs: ['.github/instructions'], mcp: ['.vscode/mcp.json'] },
+  windsurf: { ruleDirs: ['.windsurf/rules'] },
+  kiro: { ruleDirs: ['.kiro/steering'], mcp: ['.kiro/settings/mcp.json'] },
+  antigravity: { ruleDirs: ['.agent/rules'] },
+  zed: { memory: ['.rules'] },
+};
+
+function isAlwaysOn(meta) {
+  return meta.alwaysApply === true || meta.trigger === 'always_on' || meta.inclusion === 'always' || meta.applyTo === '**' || (!('alwaysApply' in meta) && !('trigger' in meta) && !('inclusion' in meta) && !('applyTo' in meta));
+}
+
+function mcpServerNames(base, file) {
+  const t = readText(path.join(base, file));
+  if (!t) return [];
+  try {
+    const j = JSON.parse(t);
+    return Object.keys(j.mcpServers || j.servers || j.mcp || {});
+  } catch {
+    return [];
+  }
+}
+
+export function measureHarness(base, id) {
+  const layout = HARNESS_LAYOUT[id];
   const rows = [];
   const add = (category, item, tokens, note = '') => rows.push({ category, item, tokens, note });
 
-  // Always-loaded memory files, following @imports one level deep.
-  for (const f of ['CLAUDE.md', 'AGENTS.md', 'GEMINI.md', 'QWEN.md', '.rules', '.github/copilot-instructions.md', '.claude/CLAUDE.md']) {
-    const abs = path.join(base, f);
-    const t = readText(abs);
+  for (const f of layout.memory || []) {
+    const t = readText(path.join(base, f));
     if (t == null) continue;
     add('always-on', f, estimateTokens(t));
     for (const m of t.matchAll(/^@(\S+)/gm)) {
@@ -25,16 +55,21 @@ export function budget(args) {
       if (it != null) add('always-on', `↳ ${m[1]}`, estimateTokens(it));
     }
   }
-  for (const dir of ['.cursor/rules', '.windsurf/rules', '.kiro/steering', '.agent/rules', '.github/instructions']) {
+  for (const dir of layout.ruleDirs || []) {
+    let onDemand = 0;
+    let n = 0;
     for (const f of walk(path.join(base, dir))) {
-      const { meta } = parseFrontmatter(readText(f, ''));
-      const always = meta.alwaysApply === true || meta.trigger === 'always_on' || meta.inclusion === 'always' || meta.applyTo === '**';
-      if (always) add('always-on', rel(base, f), estimateTokens(readText(f)));
+      const text = readText(f, '');
+      const { meta } = parseFrontmatter(text);
+      if (isAlwaysOn(meta)) add('always-on', rel(base, f), estimateTokens(text));
+      else {
+        onDemand += estimateTokens(String(meta.description || '')) + 6;
+        n++;
+      }
     }
+    if (n) add('descriptions', `${dir} (${n} on-demand rules)`, onDemand, 'bodies load on demand');
   }
-
-  // Descriptions are always in context; bodies load on demand.
-  const descCost = (dir, label) => {
+  for (const [dir, label] of Object.entries(layout.descriptions || {})) {
     let total = 0;
     let n = 0;
     for (const f of walk(path.join(base, dir), (p) => p.endsWith('.md'))) {
@@ -44,37 +79,47 @@ export function budget(args) {
       n++;
     }
     if (n) add('descriptions', `${dir} (${n} ${label})`, total, 'bodies load on demand');
-  };
-  descCost('.claude/agents', 'agents');
-  descCost('.claude/skills', 'skills');
-  descCost('.claude/commands', 'commands');
-
-  // MCP: each tool definition typically costs 300–800 tokens.
-  for (const f of ['.mcp.json', '.cursor/mcp.json', '.gemini/settings.json', '.vscode/mcp.json']) {
-    const t = readText(path.join(base, f));
-    if (!t) continue;
-    try {
-      const j = JSON.parse(t);
-      const servers = j.mcpServers || j.servers || {};
-      for (const name of Object.keys(servers)) add('mcp', `${f} → ${name}`, 6000, 'estimate: ~10–20 tools × 300–600 tokens');
-    } catch {}
   }
-
+  for (const f of layout.mcp || []) {
+    for (const name of mcpServerNames(base, f)) add('mcp', `${f} → ${name}`, MCP_TOKENS_PER_SERVER, 'estimate');
+  }
+  if (layout.mcpToml) {
+    const t = readText(path.join(base, layout.mcpToml), '');
+    for (const m of t.matchAll(/^\[mcp_servers\.([^\]]+)\]/gm)) add('mcp', `${layout.mcpToml} → ${m[1]}`, MCP_TOKENS_PER_SERVER, 'estimate');
+  }
   rows.sort((a, b) => b.tokens - a.tokens);
-  const total = rows.reduce((s, r) => s + r.tokens, 0);
-  const pct = ((total / limit) * 100).toFixed(1);
+  return { harness: id, total: rows.reduce((s, r) => s + r.tokens, 0), rows };
+}
 
-  if (args.json) return console.log(JSON.stringify({ base, total, limit, rows }, null, 2));
+export function budget(args) {
+  const base = resolveBase(args);
+  const limit = Number(args.limit || 200000);
+  const manifest = loadManifest(base);
+  const wanted = args.harness ? [args.harness] : manifest?.targets?.length ? manifest.targets : Object.keys(HARNESS_LAYOUT);
+  const results = wanted.map((h) => {
+    if (!HARNESS_LAYOUT[h]) throw new Error(`Unknown harness "${h}". Use one of: ${Object.keys(HARNESS_LAYOUT).join(', ')}`);
+    return measureHarness(base, h);
+  }).filter((r) => r.rows.length);
+
+  if (args.json) return console.log(JSON.stringify({ base, limit, harnesses: results }, null, 2));
   log.step(`Context budget for ${base}`);
-  console.log(table(rows.map((r) => [r.category, r.item, r.tokens.toLocaleString(), c.dim(r.note)]), ['category', 'item', 'tokens', 'note']));
-  const col = total / limit > 0.15 ? c.red : total / limit > 0.07 ? c.yellow : c.green;
-  console.log(`\nBaseline per turn: ${col(c.bold(total.toLocaleString()))} tokens (${pct}% of ${limit.toLocaleString()})`);
+  if (!results.length) return log.warn('No harness configuration found.');
+  for (const r of results) {
+    const pct = (r.total / limit) * 100;
+    const col = pct > 15 ? c.red : pct > 7 ? c.yellow : c.green;
+    console.log(`\n${c.bold(r.harness)}  ${col(r.total.toLocaleString() + ' tokens')} per turn (${pct.toFixed(1)}% of ${limit.toLocaleString()})`);
+    const top = args.verbose ? r.rows : r.rows.slice(0, 8);
+    console.log(table(top.map((x) => [x.category, x.item, x.tokens.toLocaleString(), c.dim(x.note)]), ['category', 'item', 'tokens', 'note']));
+    if (!args.verbose && r.rows.length > top.length) console.log(c.dim(`  … ${r.rows.length - top.length} smaller items (use --verbose)`));
+  }
+  const all = results.flatMap((r) => r.rows);
   const tips = [];
-  if (rows.some((r) => r.category === 'always-on' && r.tokens > 3000)) tips.push('Move long always-on rules into skills so they load only when relevant.');
-  if (rows.filter((r) => r.category === 'mcp').length > 4) tips.push('Disable MCP servers you are not using this session; prefer CLI-wrapping skills.');
-  if (rows.some((r) => r.category === 'descriptions' && r.tokens > 8000)) tips.push('Use a smaller install profile or `--only skills` with fewer packs.');
+  if (all.some((x) => x.category === 'always-on' && x.tokens > 3000)) tips.push('A memory/rules file is over 3k tokens: move detail into skills so it loads only when relevant.');
+  if (results.some((r) => r.rows.filter((x) => x.category === 'mcp').length > 3)) tips.push('More than 3 MCP servers in one harness: disable the ones you are not using in this project.');
+  if (all.some((x) => x.category === 'descriptions' && x.tokens > 4000)) tips.push('Large description index: install a smaller profile or fewer packs (`saarthi install --profile minimal`).');
+  if (tips.length) console.log();
   tips.forEach((t) => log.info(t));
-  return { total, rows };
+  return { results };
 }
 
 const PRICES = {
