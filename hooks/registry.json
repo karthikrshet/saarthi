@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/hooks.schema.json",
   "hooks": [
-    { "id": "guard-bash", "description": "Block destructive shell commands (rm -rf /, force-push main, curl | sh, --no-verify, DROP TABLE, reading .env).", "script": "scripts/guard-bash.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Bash" }, "cursor": { "event": "beforeShellExecution" } } },
+    { "id": "guard-bash", "description": "Block destructive shell commands: recursive deletes of root or home, force-pushes to main, piping remote scripts into a shell, skipping git hooks, dropping tables and reading env files.", "script": "scripts/guard-bash.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Bash" }, "cursor": { "event": "beforeShellExecution" } } },
     { "id": "secret-guard", "description": "Refuse to write API keys, tokens or private keys into files.", "script": "scripts/secret-guard.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } } },
     { "id": "protect-files", "description": "Protect .env, lockfiles, build output, git internals and custom paths from edits.", "script": "scripts/protect-files.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } } },
     { "id": "mcp-guard", "description": "Block secrets in MCP tool arguments and calls to denied MCP servers.", "script": "scripts/mcp-guard.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "mcp__.*" } } },
