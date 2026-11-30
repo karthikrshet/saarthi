@@ -1,0 +1,11 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[markdown]": { "editor.formatOnSave": false },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.associations": { "*.mdc": "markdown" },
+  "json.schemas": [{ "fileMatch": ["/.saarthi/config.json", "/config/saarthi.default.json"], "url": "./schemas/config.schema.json" }],
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": ["-s", "tests/python"]
+}
