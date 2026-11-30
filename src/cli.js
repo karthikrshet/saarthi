@@ -5,6 +5,7 @@ import { scan } from './commands/scan.js';
 import { budget, cost } from './commands/insight.js';
 import { memory } from './commands/memory.js';
 import { scaffold, validate, catalog, evalTriggers } from './commands/authoring.js';
+import { contextCmd, workflowCmd } from './commands/playbooks.js';
 import { TARGETS } from './targets/index.js';
 
 const HELP = `
@@ -17,7 +18,7 @@ ${c.bold('Install')}
   install                   Non-interactive install
       --profile <name>        minimal | standard | full | <see catalog>
       --pack a,b              Language/domain packs (typescript, python, payments, ai-agents…)
-      --target a,b            ${Object.keys(TARGETS).join(', ')}
+      --target a,b            ${Object.keys(TARGETS).length} harnesses: ${Object.keys(TARGETS).join(', ')}
       --scope project|user    Where to install (user = ~/.claude, claude target only)
       --only skills,agents    Install only some component kinds
       --dry-run  --force
@@ -35,6 +36,10 @@ ${c.bold('Security & cost')}
 ${c.bold('Memory')}
   memory list|add|forget|prune|promote|sessions|export|import
 
+${c.bold('Modes & playbooks')}
+  context list|show <mode>      dev, review, research, debug, incident, teach, ship
+  workflow list|show <name>     feature, bugfix, refactor, release, security-audit, payment-integration…
+
 ${c.bold('Authoring')}
   catalog [query] [--kind skills] [--tag security]
   new <agent|skill|command|rule> <name>
@@ -51,20 +56,43 @@ export async function main(argv) {
   if (!cmd || args.h || args.help || cmd === 'help') return console.log(HELP);
   try {
     switch (cmd) {
-      case 'setup': return await setup(args);
-      case 'install': return await install(args);
-      case 'list-installed': case 'list': return listInstalled(args);
-      case 'doctor': return doctor(args);
-      case 'repair': case 'update': return await repair(args);
-      case 'uninstall': return uninstall(args);
-      case 'scan': case 'shield': return scan(args);
-      case 'budget': case 'context-budget': return budget(args);
-      case 'cost': return cost(args);
-      case 'memory': return memory(args);
-      case 'catalog': return catalog(args);
-      case 'new': return scaffold(args);
-      case 'validate': return validate(args);
-      case 'eval': return evalTriggers(args);
+      case 'setup':
+        return await setup(args);
+      case 'install':
+        return await install(args);
+      case 'list-installed':
+      case 'list':
+        return listInstalled(args);
+      case 'doctor':
+        return doctor(args);
+      case 'repair':
+      case 'update':
+        return await repair(args);
+      case 'uninstall':
+        return uninstall(args);
+      case 'scan':
+      case 'shield':
+        return scan(args);
+      case 'budget':
+      case 'context-budget':
+        return budget(args);
+      case 'cost':
+        return cost(args);
+      case 'memory':
+        return memory(args);
+      case 'context':
+      case 'mode':
+        return contextCmd(args);
+      case 'workflow':
+        return workflowCmd(args);
+      case 'catalog':
+        return catalog(args);
+      case 'new':
+        return scaffold(args);
+      case 'validate':
+        return validate(args);
+      case 'eval':
+        return evalTriggers(args);
       default:
         log.err(`Unknown command "${cmd}"`);
         console.log(HELP);

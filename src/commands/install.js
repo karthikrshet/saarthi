@@ -2,7 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import readline from 'node:readline/promises';
 import { loadCatalog, loadProfiles, select } from '../lib/catalog.js';
-import { TARGETS, detectTargets } from '../targets/index.js';
+import { TARGETS, detectTargets, sharedOps } from '../targets/index.js';
 import { applyOps, loadManifest, saveManifest, newManifest } from '../lib/apply.js';
 import { PKG_ROOT, c, log, list, homeDir, exists, readJSON, table } from '../lib/util.js';
 
@@ -43,7 +43,8 @@ export async function install(args, { quiet = false } = {}) {
   if (!targets.length) targets = detectTargets(base);
   if (!targets.length) targets = ['claude'];
   for (const t of targets) if (!TARGETS[t]) throw new Error(`Unknown target "${t}". Available: ${Object.keys(TARGETS).join(', ')}`);
-  if (scope === 'user' && targets.some((t) => t !== 'claude')) throw new Error('--scope user is supported for the claude target only. Use project scope for other harnesses.');
+  if (scope === 'user' && targets.some((t) => t !== 'claude'))
+    throw new Error('--scope user is supported for the claude target only. Use project scope for other harnesses.');
 
   const only = list(args.only);
   const sel = select(catalog, profiles, { profile, packs, only: only.length ? only : null });
@@ -55,6 +56,7 @@ export async function install(args, { quiet = false } = {}) {
 
   const ops = [];
   for (const t of targets) ops.push(...TARGETS[t].render(sel, { base, scope, catalogRoot: PKG_ROOT }));
+  ops.push(...sharedOps(sel));
 
   const dryRun = Boolean(args['dry-run']);
   const { entries, report } = applyOps(ops, { base, dryRun, force: Boolean(args.force), previous });
@@ -77,21 +79,20 @@ export async function install(args, { quiet = false } = {}) {
     console.log();
     log.step(`Saarthi ${dryRun ? 'dry run' : 'installed'} → ${base}`);
     console.log(
-      table(
-        [
-          ['profile', profile],
-          ['packs', packs.join(', ') || c.dim('none')],
-          ['targets', targets.map((t) => TARGETS[t].name).join(', ')],
-          ['agents', sel.agents.length],
-          ['skills', sel.skills.length],
-          ['commands', sel.commands.length],
-          ['rules', sel.rules.length],
-          ['hooks', sel.hooks.length],
-          ['mcp servers', Object.keys(sel.mcp).length],
-          ['files written', report.written],
-          ['unchanged', report.unchanged],
-        ],
-      ),
+      table([
+        ['profile', profile],
+        ['packs', packs.join(', ') || c.dim('none')],
+        ['targets', targets.map((t) => TARGETS[t].name).join(', ')],
+        ['agents', sel.agents.length],
+        ['skills', sel.skills.length],
+        ['commands', sel.commands.length],
+        ['rules', sel.rules.length],
+        ['contexts / workflows', `${sel.contexts.length} / ${sel.workflows.length}`],
+        ['hooks', sel.hooks.length],
+        ['mcp servers', Object.keys(sel.mcp).length],
+        ['files written', report.written],
+        ['unchanged', report.unchanged],
+      ]),
     );
     if (report.conflicts.length) {
       log.warn(`${report.conflicts.length} file(s) skipped because you edited them or they existed before Saarthi:`);
@@ -102,6 +103,8 @@ export async function install(args, { quiet = false } = {}) {
       const caps = TARGETS[t].capabilities;
       const limited = Object.entries(caps).filter(([, v]) => v !== 'native');
       if (limited.length) log.info(`${TARGETS[t].name} limits: ${limited.map(([k, v]) => `${k}=${v}`).join(', ')}`);
+      if (TARGETS[t].bestEffort)
+        log.warn(`${TARGETS[t].name}: file layout is best-effort — please report issues at https://github.com/karthikrshet/saarthi/issues`);
     }
     if (!dryRun) log.ok(`Next: run ${c.bold('saarthi doctor')} and ${c.bold('saarthi scan')}.`);
   }
@@ -125,7 +128,12 @@ export async function setup(args) {
   const detectedPacks = detectPacks(base);
 
   if (args.yes || !process.stdin.isTTY) {
-    return install({ ...args, profile: args.profile || 'standard', pack: args.pack || detectedPacks.join(','), target: args.target || (detectedTargets.join(',') || 'claude') });
+    return install({
+      ...args,
+      profile: args.profile || 'standard',
+      pack: args.pack || detectedPacks.join(','),
+      target: args.target || detectedTargets.join(',') || 'claude',
+    });
   }
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
