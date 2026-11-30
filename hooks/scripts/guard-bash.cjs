@@ -8,7 +8,10 @@ if (!cmd) allow();
 
 const RULES = [
   [/\brm\s+-[a-z]*r[a-z]*f?[a-z]*\s+(\/|~|\$HOME|\/\*|\.\s*$|\*)(\s|$)/i, 'Recursive delete of root, home or the whole working tree.'],
-  [/\bgit\s+push\b[^\n]*(--force|-f)(\s|$)(?![^\n]*--force-with-lease)[^\n]*\b(main|master|production|prod)\b/, 'Force-push to a protected branch. Use a feature branch or --force-with-lease.'],
+  [
+    /\bgit\s+push\b[^\n]*(--force|-f)(\s|$)(?![^\n]*--force-with-lease)[^\n]*\b(main|master|production|prod)\b/,
+    'Force-push to a protected branch. Use a feature branch or --force-with-lease.',
+  ],
   [/\bgit\s+reset\s+--hard\s+(origin\/)?(main|master)\b/, 'Hard reset of main discards work. Stash or branch first.'],
   [/\bgit\s+(commit|push)\b[^\n]*--no-verify/, 'Skipping git hooks with --no-verify. Fix the failing check instead.'],
   [/\bgit\s+clean\s+-[a-z]*f[a-z]*d/, 'git clean -fd deletes untracked files permanently.'],
@@ -19,10 +22,14 @@ const RULES = [
   [/\b(npm|yarn|pnpm)\s+publish\b/, 'Publishing a package should be a deliberate human step.'],
   [/\bterraform\s+(apply|destroy)\b(?![^\n]*-target)/, 'Unscoped terraform apply/destroy. Plan first and get approval.'],
   [/\bkubectl\s+delete\s+(ns|namespace|--all)/, 'Deleting Kubernetes namespaces/all resources.'],
-  [/(cat|less|head|tail|type)\s+[^\n]*\.env(\.|\s|$)(?!example)/, 'Reading .env files exposes secrets to the model context. Use .env.example.'],
+  [
+    /(cat|less|head|tail|type)\s+[^\n]*\.env(\.|\s|$)(?!example)/,
+    'Reading .env files exposes secrets to the model context. Use .env.example.',
+  ],
 ];
 const extra = (config(input).blockedCommands || []).map((p) => [new RegExp(p), `Blocked by project config: ${p}`]);
 for (const [re, why] of [...RULES, ...extra]) {
-  if (re.test(cmd)) block(`Blocked: ${why}\nCommand: ${cmd.slice(0, 200)}\n(Disable with SAARTHI_DISABLE_GUARD_BASH=1 if this is intentional.)`);
+  if (re.test(cmd))
+    block(`Blocked: ${why}\nCommand: ${cmd.slice(0, 200)}\n(Disable with SAARTHI_DISABLE_GUARD_BASH=1 if this is intentional.)`);
 }
 allow();

@@ -9,7 +9,11 @@ if (disabled(input, 'pre-compact')) process.exit(0);
 const root = projectDir(input);
 let git = '';
 try {
-  git = execSync('git status --short && git log --oneline -5', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 }).toString();
+  git = execSync('git status --short && git log --oneline -5', {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'ignore'],
+    timeout: 5000,
+  }).toString();
 } catch {}
 let todos = '';
 try {
@@ -19,6 +23,11 @@ try {
 } catch {}
 const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
 const file = path.join(stateDir(input, 'memory', 'compactions'), `${stamp}.md`);
-fs.writeFileSync(file, `# Pre-compact snapshot ${stamp}\n\ntrigger: ${input.trigger || 'auto'}\n\n## git\n\`\`\`\n${git}\`\`\`\n\n## last task list (raw)\n${todos || '_none_'}\n`);
-process.stdout.write('Saarthi saved a pre-compact snapshot to .saarthi/memory/compactions. After compaction, re-read it and the task list before continuing.\n');
+fs.writeFileSync(
+  file,
+  `# Pre-compact snapshot ${stamp}\n\ntrigger: ${input.trigger || 'auto'}\n\n## git\n\`\`\`\n${git}\`\`\`\n\n## last task list (raw)\n${todos || '_none_'}\n`,
+);
+process.stdout.write(
+  'Saarthi saved a pre-compact snapshot to .saarthi/memory/compactions. After compaction, re-read it and the task list before continuing.\n',
+);
 process.exit(0);

@@ -11,16 +11,23 @@ export function listInstalled(args) {
   if (!m) return log.warn(`No Saarthi install found in ${base}`);
   if (args.json) return console.log(JSON.stringify(m, null, 2));
   log.step(`Saarthi ${m.version} — installed ${m.installedAt}`);
-  console.log(table([
-    ['profile', m.profile],
-    ['packs', (m.packs || []).join(', ') || '-'],
-    ['targets', (m.targets || []).join(', ')],
-    ['scope', m.scope],
-    ['tracked entries', m.files.length],
-  ]));
+  console.log(
+    table([
+      ['profile', m.profile],
+      ['packs', (m.packs || []).join(', ') || '-'],
+      ['targets', (m.targets || []).join(', ')],
+      ['scope', m.scope],
+      ['tracked entries', m.files.length],
+    ]),
+  );
   if (args.files) {
     console.log();
-    console.log(table(m.files.map((f) => [f.type, f.path, f.id || f.key || (f.pointer || []).join('/') || '']), ['type', 'path', 'ref']));
+    console.log(
+      table(
+        m.files.map((f) => [f.type, f.path, f.id || f.key || (f.pointer || []).join('/') || '']),
+        ['type', 'path', 'ref'],
+      ),
+    );
   }
 }
 
@@ -34,9 +41,18 @@ export function doctor(args) {
   if (major < 18) problems.push(`Node ${process.versions.node} is too old (need 18+)`);
   else okLines.push(`Node ${process.versions.node}`);
 
-  for (const [bin, label] of [['git', 'git'], ['claude', 'Claude Code CLI'], ['codex', 'Codex CLI'], ['gemini', 'Gemini CLI'], ['opencode', 'OpenCode']]) {
+  for (const [bin, label] of [
+    ['git', 'git'],
+    ['claude', 'Claude Code CLI'],
+    ['codex', 'Codex CLI'],
+    ['gemini', 'Gemini CLI'],
+    ['opencode', 'OpenCode'],
+  ]) {
     try {
-      const v = execSync(`${bin} --version`, { stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 }).toString().trim().split('\n')[0];
+      const v = execSync(`${bin} --version`, { stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 })
+        .toString()
+        .trim()
+        .split('\n')[0];
       okLines.push(`${label}: ${v}`);
     } catch {
       if (bin === 'git') warnings.push('git not found (needed for plugin installs and session summaries)');
@@ -47,7 +63,8 @@ export function doctor(args) {
   if (!m) {
     warnings.push(`No Saarthi install in ${base}. Run \`saarthi setup\`.`);
   } else {
-    if (m.version !== PKG.version) warnings.push(`Installed with Saarthi ${m.version}; this CLI is ${PKG.version}. Run \`saarthi repair\` to update.`);
+    if (m.version !== PKG.version)
+      warnings.push(`Installed with Saarthi ${m.version}; this CLI is ${PKG.version}. Run \`saarthi repair\` to update.`);
     let missing = 0;
     let modified = 0;
     for (const f of m.files) {
@@ -83,10 +100,12 @@ export function doctor(args) {
         const user = path.join(userClaude, kind);
         if (!exists(proj) || !exists(user)) continue;
         const dupes = fs.readdirSync(proj).filter((n) => exists(path.join(user, n)));
-        if (dupes.length) warnings.push(`${dupes.length} ${kind} exist at both user and project scope (e.g. ${dupes[0]}). Don't stack install methods.`);
+        if (dupes.length)
+          warnings.push(`${dupes.length} ${kind} exist at both user and project scope (e.g. ${dupes[0]}). Don't stack install methods.`);
       }
       const plugin = path.join(userClaude, 'plugins');
-      if (exists(plugin) && fs.readdirSync(plugin).some((n) => n.includes('saarthi'))) warnings.push('Saarthi is also installed as a Claude plugin. Use either the plugin or the project installer, not both.');
+      if (exists(plugin) && fs.readdirSync(plugin).some((n) => n.includes('saarthi')))
+        warnings.push('Saarthi is also installed as a Claude plugin. Use either the plugin or the project installer, not both.');
     }
   }
 
@@ -108,7 +127,14 @@ export async function repair(args) {
   const m = loadManifest(base);
   if (!m) throw new Error(`Nothing to repair: no Saarthi install in ${base}`);
   log.info(`Re-applying profile=${m.profile} packs=${(m.packs || []).join(',') || '-'} targets=${m.targets.join(',')}`);
-  return install({ ...args, profile: m.profile, pack: (m.packs || []).join(','), target: m.targets.join(','), scope: m.scope, only: (m.only || []).join(',') || undefined });
+  return install({
+    ...args,
+    profile: m.profile,
+    pack: (m.packs || []).join(','),
+    target: m.targets.join(','),
+    scope: m.scope,
+    only: (m.only || []).join(',') || undefined,
+  });
 }
 
 export function uninstall(args) {

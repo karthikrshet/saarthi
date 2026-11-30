@@ -88,4 +88,19 @@ function commandOf(input) {
   return (input.tool_input && input.tool_input.command) || input.command || '';
 }
 
-module.exports = { harness, readInput, projectDir, stateDir, config, disabled, block, feedback, addContext, allow, appendJSONL, filePathOf, contentOf, commandOf };
+module.exports = {
+  harness,
+  readInput,
+  projectDir,
+  stateDir,
+  config,
+  disabled,
+  block,
+  feedback,
+  addContext,
+  allow,
+  appendJSONL,
+  filePathOf,
+  contentOf,
+  commandOf,
+};

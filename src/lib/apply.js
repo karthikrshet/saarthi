@@ -1,6 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { sha256, exists, readText, readJSON, writeFile, writeJSON, upsertBlock, removeBlock, STATE_DIR, MANIFEST_FILE, PKG } from './util.js';
+import {
+  sha256,
+  exists,
+  readText,
+  readJSON,
+  writeFile,
+  writeJSON,
+  upsertBlock,
+  removeBlock,
+  STATE_DIR,
+  MANIFEST_FILE,
+  PKG,
+} from './util.js';
 
 export function manifestPath(base) {
   return path.join(base, STATE_DIR, MANIFEST_FILE);

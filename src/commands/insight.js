@@ -12,10 +12,18 @@ import { loadManifest } from '../lib/apply.js';
 const MCP_TOKENS_PER_SERVER = 6000; // ~10–20 tools × 300–600 tokens of schema each
 
 const HARNESS_LAYOUT = {
-  claude: { memory: ['CLAUDE.md', '.claude/CLAUDE.md'], descriptions: { '.claude/agents': 'agents', '.claude/skills': 'skills', '.claude/commands': 'commands' }, mcp: ['.mcp.json'] },
+  claude: {
+    memory: ['CLAUDE.md', '.claude/CLAUDE.md'],
+    descriptions: { '.claude/agents': 'agents', '.claude/skills': 'skills', '.claude/commands': 'commands' },
+    mcp: ['.mcp.json'],
+  },
   codex: { memory: ['AGENTS.md'], descriptions: { '.codex/skills': 'skills' }, mcpToml: '.codex/config.toml' },
   cursor: { ruleDirs: ['.cursor/rules'], mcp: ['.cursor/mcp.json'] },
-  opencode: { memory: ['AGENTS.md'], descriptions: { '.opencode/agent': 'agents', '.opencode/skill': 'skills', '.opencode/command': 'commands' }, mcp: ['opencode.json'] },
+  opencode: {
+    memory: ['AGENTS.md'],
+    descriptions: { '.opencode/agent': 'agents', '.opencode/skill': 'skills', '.opencode/command': 'commands' },
+    mcp: ['opencode.json'],
+  },
   gemini: { memory: ['GEMINI.md'], mcp: ['.gemini/settings.json'] },
   qwen: { memory: ['QWEN.md'], mcp: ['.qwen/settings.json'] },
   copilot: { memory: ['.github/copilot-instructions.md'], ruleDirs: ['.github/instructions'], mcp: ['.vscode/mcp.json'] },
@@ -26,7 +34,13 @@ const HARNESS_LAYOUT = {
 };
 
 function isAlwaysOn(meta) {
-  return meta.alwaysApply === true || meta.trigger === 'always_on' || meta.inclusion === 'always' || meta.applyTo === '**' || (!('alwaysApply' in meta) && !('trigger' in meta) && !('inclusion' in meta) && !('applyTo' in meta));
+  return (
+    meta.alwaysApply === true ||
+    meta.trigger === 'always_on' ||
+    meta.inclusion === 'always' ||
+    meta.applyTo === '**' ||
+    (!('alwaysApply' in meta) && !('trigger' in meta) && !('inclusion' in meta) && !('applyTo' in meta))
+  );
 }
 
 function mcpServerNames(base, file) {
@@ -85,7 +99,8 @@ export function measureHarness(base, id) {
   }
   if (layout.mcpToml) {
     const t = readText(path.join(base, layout.mcpToml), '');
-    for (const m of t.matchAll(/^\[mcp_servers\.([^\]]+)\]/gm)) add('mcp', `${layout.mcpToml} → ${m[1]}`, MCP_TOKENS_PER_SERVER, 'estimate');
+    for (const m of t.matchAll(/^\[mcp_servers\.([^\]]+)\]/gm))
+      add('mcp', `${layout.mcpToml} → ${m[1]}`, MCP_TOKENS_PER_SERVER, 'estimate');
   }
   rows.sort((a, b) => b.tokens - a.tokens);
   return { harness: id, total: rows.reduce((s, r) => s + r.tokens, 0), rows };
@@ -96,10 +111,12 @@ export function budget(args) {
   const limit = Number(args.limit || 200000);
   const manifest = loadManifest(base);
   const wanted = args.harness ? [args.harness] : manifest?.targets?.length ? manifest.targets : Object.keys(HARNESS_LAYOUT);
-  const results = wanted.map((h) => {
-    if (!HARNESS_LAYOUT[h]) throw new Error(`Unknown harness "${h}". Use one of: ${Object.keys(HARNESS_LAYOUT).join(', ')}`);
-    return measureHarness(base, h);
-  }).filter((r) => r.rows.length);
+  const results = wanted
+    .map((h) => {
+      if (!HARNESS_LAYOUT[h]) throw new Error(`Unknown harness "${h}". Use one of: ${Object.keys(HARNESS_LAYOUT).join(', ')}`);
+      return measureHarness(base, h);
+    })
+    .filter((r) => r.rows.length);
 
   if (args.json) return console.log(JSON.stringify({ base, limit, harnesses: results }, null, 2));
   log.step(`Context budget for ${base}`);
@@ -107,16 +124,26 @@ export function budget(args) {
   for (const r of results) {
     const pct = (r.total / limit) * 100;
     const col = pct > 15 ? c.red : pct > 7 ? c.yellow : c.green;
-    console.log(`\n${c.bold(r.harness)}  ${col(r.total.toLocaleString() + ' tokens')} per turn (${pct.toFixed(1)}% of ${limit.toLocaleString()})`);
+    console.log(
+      `\n${c.bold(r.harness)}  ${col(r.total.toLocaleString() + ' tokens')} per turn (${pct.toFixed(1)}% of ${limit.toLocaleString()})`,
+    );
     const top = args.verbose ? r.rows : r.rows.slice(0, 8);
-    console.log(table(top.map((x) => [x.category, x.item, x.tokens.toLocaleString(), c.dim(x.note)]), ['category', 'item', 'tokens', 'note']));
+    console.log(
+      table(
+        top.map((x) => [x.category, x.item, x.tokens.toLocaleString(), c.dim(x.note)]),
+        ['category', 'item', 'tokens', 'note'],
+      ),
+    );
     if (!args.verbose && r.rows.length > top.length) console.log(c.dim(`  … ${r.rows.length - top.length} smaller items (use --verbose)`));
   }
   const all = results.flatMap((r) => r.rows);
   const tips = [];
-  if (all.some((x) => x.category === 'always-on' && x.tokens > 3000)) tips.push('A memory/rules file is over 3k tokens: move detail into skills so it loads only when relevant.');
-  if (results.some((r) => r.rows.filter((x) => x.category === 'mcp').length > 3)) tips.push('More than 3 MCP servers in one harness: disable the ones you are not using in this project.');
-  if (all.some((x) => x.category === 'descriptions' && x.tokens > 4000)) tips.push('Large description index: install a smaller profile or fewer packs (`saarthi install --profile minimal`).');
+  if (all.some((x) => x.category === 'always-on' && x.tokens > 3000))
+    tips.push('A memory/rules file is over 3k tokens: move detail into skills so it loads only when relevant.');
+  if (results.some((r) => r.rows.filter((x) => x.category === 'mcp').length > 3))
+    tips.push('More than 3 MCP servers in one harness: disable the ones you are not using in this project.');
+  if (all.some((x) => x.category === 'descriptions' && x.tokens > 4000))
+    tips.push('Large description index: install a smaller profile or fewer packs (`saarthi install --profile minimal`).');
   if (tips.length) console.log();
   tips.forEach((t) => log.info(t));
   return { results };
@@ -173,19 +200,41 @@ export function cost(args) {
       const key = groupBy === 'model' ? model : groupBy === 'project' ? project : (e.timestamp || '').slice(0, 10) || 'unknown';
       const a = agg.get(key) || { input: 0, output: 0, cacheWrite: 0, cacheRead: 0, cost: 0, calls: 0 };
       const [pi, po, pw, pr] = priceFor(model);
-      const inp = u.input_tokens || 0, out = u.output_tokens || 0, cw = u.cache_creation_input_tokens || 0, cr = u.cache_read_input_tokens || 0;
-      a.input += inp; a.output += out; a.cacheWrite += cw; a.cacheRead += cr; a.calls++;
+      const inp = u.input_tokens || 0,
+        out = u.output_tokens || 0,
+        cw = u.cache_creation_input_tokens || 0,
+        cr = u.cache_read_input_tokens || 0;
+      a.input += inp;
+      a.output += out;
+      a.cacheWrite += cw;
+      a.cacheRead += cr;
+      a.calls++;
       a.cost += (inp * pi + out * po + cw * pw + cr * pr) / 1e6;
       agg.set(key, a);
     }
   }
   const rows = [...agg.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  const tot = rows.reduce((s, [, a]) => ({ input: s.input + a.input, output: s.output + a.output, cacheRead: s.cacheRead + a.cacheRead, cacheWrite: s.cacheWrite + a.cacheWrite, cost: s.cost + a.cost, calls: s.calls + a.calls }), { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0, calls: 0 });
+  const tot = rows.reduce(
+    (s, [, a]) => ({
+      input: s.input + a.input,
+      output: s.output + a.output,
+      cacheRead: s.cacheRead + a.cacheRead,
+      cacheWrite: s.cacheWrite + a.cacheWrite,
+      cost: s.cost + a.cost,
+      calls: s.calls + a.calls,
+    }),
+    { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0, calls: 0 },
+  );
   if (args.json) return console.log(JSON.stringify({ files, groupBy, rows: Object.fromEntries(rows), total: tot }, null, 2));
   log.step(`Usage from ${files} transcript(s) since ${new Date(since).toISOString().slice(0, 10)} (by ${groupBy})`);
   if (!rows.length) return log.warn(`No usage found in ${dir}`);
   const k = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n));
-  console.log(table(rows.map(([key, a]) => [key, a.calls, k(a.input), k(a.output), k(a.cacheRead), `$${a.cost.toFixed(2)}`]), [groupBy, 'calls', 'input', 'output', 'cache read', 'est. cost']));
+  console.log(
+    table(
+      rows.map(([key, a]) => [key, a.calls, k(a.input), k(a.output), k(a.cacheRead), `$${a.cost.toFixed(2)}`]),
+      [groupBy, 'calls', 'input', 'output', 'cache read', 'est. cost'],
+    ),
+  );
   const hit = tot.cacheRead / Math.max(1, tot.cacheRead + tot.input + tot.cacheWrite);
   console.log(`\nTotal: ${c.bold('$' + tot.cost.toFixed(2))} · cache hit rate ${(hit * 100).toFixed(0)}%`);
   if (hit < 0.5) log.info('Low cache hit rate: keep CLAUDE.md/rules stable during a session and avoid toggling MCP servers mid-task.');

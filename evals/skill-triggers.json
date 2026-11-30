@@ -3,7 +3,10 @@
   "cases": [
     { "prompt": "write the failing test first then implement the refund function", "expect": "tdd-workflow" },
     { "prompt": "make sure everything passes before I open the PR: typecheck lint tests build", "expect": "verification-loop" },
-    { "prompt": "integrate razorpay checkout with server side order creation and signature verification", "expect": "payment-gateway-integration" },
+    {
+      "prompt": "integrate razorpay checkout with server side order creation and signature verification",
+      "expect": "payment-gateway-integration"
+    },
     { "prompt": "our stripe webhook handler processes duplicate events twice", "expect": "webhook-handling" },
     { "prompt": "add an idempotency key header so retried POST requests don't double charge", "expect": "idempotency" },
     { "prompt": "generate a GST invoice with CGST SGST and IGST based on place of supply", "expect": "gst-invoicing" },

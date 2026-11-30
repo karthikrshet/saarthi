@@ -8,7 +8,10 @@ const file = filePathOf(input).split(path.sep).join('/');
 if (!file) allow();
 const DEFAULT = [
   [/(^|\/)\.env(\.(?!example)[^/]*)?$/, 'environment file with secrets'],
-  [/(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Cargo\.lock|go\.sum)$/, 'lockfile — change it with the package manager'],
+  [
+    /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Cargo\.lock|go\.sum)$/,
+    'lockfile — change it with the package manager',
+  ],
   [/(^|\/)\.git\//, 'git internals'],
   [/(^|\/)(dist|build|\.next|node_modules)\//, 'build output / dependencies'],
   [/(^|\/)\.saarthi\/hooks\//, 'Saarthi hook scripts (edit the source and run `saarthi repair`)'],

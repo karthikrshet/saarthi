@@ -10,7 +10,11 @@
     "sentry": { "url": "https://mcp.sentry.dev/mcp" },
     "linear": { "url": "https://mcp.linear.app/mcp" },
     "supabase": { "command": "npx", "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only"] },
-    "razorpay": { "command": "npx", "args": ["-y", "@razorpay/mcp-server@latest"], "env": { "RAZORPAY_KEY_ID": "${RAZORPAY_KEY_ID}", "RAZORPAY_KEY_SECRET": "${RAZORPAY_KEY_SECRET}" } },
+    "razorpay": {
+      "command": "npx",
+      "args": ["-y", "@razorpay/mcp-server@latest"],
+      "env": { "RAZORPAY_KEY_ID": "${RAZORPAY_KEY_ID}", "RAZORPAY_KEY_SECRET": "${RAZORPAY_KEY_SECRET}" }
+    },
     "stripe": { "url": "https://mcp.stripe.com" },
     "vercel": { "url": "https://mcp.vercel.com" }
   }

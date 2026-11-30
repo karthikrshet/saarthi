@@ -15,7 +15,7 @@ tags: [core, memory]
 ## Procedure
 
 1. Write goal, status, decisions (with reasons), files touched, commands to run, next steps
-2. Save to .saarthi/memory/sessions/<timestamp>.md
+2. Save to .saarthi/memory/sessions/{timestamp}.md
 3. On resume, read the latest summary and the git log since
 4. Confirm the next step before continuing
 

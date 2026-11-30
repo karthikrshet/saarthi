@@ -13,13 +13,17 @@ export const instinctsFile = (base) => path.join(memDir(base), 'instincts.jsonl'
 
 export function readInstincts(base) {
   const t = readText(instinctsFile(base), '');
-  return t.split('\n').filter(Boolean).map((l) => {
-    try {
-      return JSON.parse(l);
-    } catch {
-      return null;
-    }
-  }).filter(Boolean);
+  return t
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
 }
 
 export function writeInstincts(base, list) {
@@ -29,7 +33,12 @@ export function writeInstincts(base, list) {
 /** Add or reinforce an instinct. Similar text (normalized) increments confidence instead of duplicating. */
 export function upsertInstinct(base, text, { tag = 'general', source = 'manual', delta = 0.15 } = {}) {
   const list = readInstincts(base);
-  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const norm = (s) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   const n = norm(text);
   let hit = list.find((i) => norm(i.text) === n);
   if (hit) {
@@ -37,7 +46,16 @@ export function upsertInstinct(base, text, { tag = 'general', source = 'manual',
     hit.seen = (hit.seen || 1) + 1;
     hit.updatedAt = new Date().toISOString();
   } else {
-    hit = { id: crypto.randomBytes(3).toString('hex'), text: text.trim(), tag, source, confidence: source === 'manual' ? 0.7 : 0.4, seen: 1, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    hit = {
+      id: crypto.randomBytes(3).toString('hex'),
+      text: text.trim(),
+      tag,
+      source,
+      confidence: source === 'manual' ? 0.7 : 0.4,
+      seen: 1,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
     list.push(hit);
   }
   writeInstincts(base, list);
@@ -51,10 +69,21 @@ export function memory(args) {
 
   if (sub === 'list') {
     const list = readInstincts(base).sort((a, b) => b.confidence - a.confidence);
-    const sessions = exists(path.join(dir, 'sessions')) ? fs.readdirSync(path.join(dir, 'sessions')).filter((f) => f.endsWith('.md')).sort() : [];
+    const sessions = exists(path.join(dir, 'sessions'))
+      ? fs
+          .readdirSync(path.join(dir, 'sessions'))
+          .filter((f) => f.endsWith('.md'))
+          .sort()
+      : [];
     log.step(`Memory in ${dir}`);
     console.log(`${sessions.length} session summaries · ${list.length} instincts\n`);
-    if (list.length) console.log(table(list.map((i) => [i.id, i.confidence.toFixed(2), i.seen, i.tag, i.text.slice(0, 80)]), ['id', 'conf', 'seen', 'tag', 'instinct']));
+    if (list.length)
+      console.log(
+        table(
+          list.map((i) => [i.id, i.confidence.toFixed(2), i.seen, i.tag, i.text.slice(0, 80)]),
+          ['id', 'conf', 'seen', 'tag', 'instinct'],
+        ),
+      );
     if (sessions.length) console.log(c.dim(`\nLatest session: ${sessions[sessions.length - 1]}`));
     return;
   }
@@ -89,14 +118,37 @@ export function memory(args) {
     const name = args.name || 'project-instincts';
     const body = `# Project instincts\n\nLearned from repeated corrections in this project. Follow these unless the user says otherwise.\n\n${picked.map((i) => `- ${i.text}`).join('\n')}\n`;
     const out = path.join(base, '.claude', 'skills', name, 'SKILL.md');
-    writeFile(out, stringifyFrontmatter({ name, description: 'Project-specific conventions learned from past sessions. Use when writing or reviewing code in this repository.' }, body));
+    writeFile(
+      out,
+      stringifyFrontmatter(
+        {
+          name,
+          description: 'Project-specific conventions learned from past sessions. Use when writing or reviewing code in this repository.',
+        },
+        body,
+      ),
+    );
     return log.ok(`Promoted ${picked.length} instinct(s) to ${path.relative(base, out)}`);
   }
   if (sub === 'sessions') {
     const sd = path.join(dir, 'sessions');
-    const files = exists(sd) ? fs.readdirSync(sd).sort().reverse().slice(0, Number(args.limit || 10)) : [];
+    const files = exists(sd)
+      ? fs
+          .readdirSync(sd)
+          .sort()
+          .reverse()
+          .slice(0, Number(args.limit || 10))
+      : [];
     if (!files.length) return log.warn('No session summaries yet. They are written by the session-end hook or /save-session.');
-    for (const f of files) console.log(c.bold(f), c.dim(readText(path.join(sd, f), '').split('\n').find((l) => l.startsWith('**Goal')) || ''));
+    for (const f of files)
+      console.log(
+        c.bold(f),
+        c.dim(
+          readText(path.join(sd, f), '')
+            .split('\n')
+            .find((l) => l.startsWith('**Goal')) || '',
+        ),
+      );
     return;
   }
   if (sub === 'export') {

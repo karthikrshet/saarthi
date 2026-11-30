@@ -20,6 +20,9 @@ const RULES = [
   ['Hardcoded credential', /(api[_-]?key|secret|password|token)\s*[:=]\s*["'][A-Za-z0-9_\-./+]{20,}["']/i],
 ];
 for (const [name, re] of RULES) {
-  if (re.test(text)) block(`Refusing to write a ${name} into ${file || 'a file'}. Read it from an environment variable (process.env / os.environ) and add the name to .env.example.`);
+  if (re.test(text))
+    block(
+      `Refusing to write a ${name} into ${file || 'a file'}. Read it from an environment variable (process.env / os.environ) and add the name to .env.example.`,
+    );
 }
 allow();

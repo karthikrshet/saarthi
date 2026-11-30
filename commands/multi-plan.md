@@ -8,7 +8,7 @@ Target: $ARGUMENTS
 
 Delegate the heavy lifting to the **planner** agent and follow the **cross-model-review** skill.
 
-1. Draft the plan with the planner agent and save to .saarthi/plans/<slug>.md
+1. Draft the plan with the planner agent and save to .saarthi/plans/{slug}.md
 2. Ask each available CLI (codex/gemini/claude) to critique it non-interactively
 3. Reconcile critiques into a revised plan with a decisions log
 

@@ -26,5 +26,10 @@ test('managed blocks are idempotent and removable without touching user text', (
 });
 
 test('parseArgs handles flags, values and positionals', () => {
-  assert.deepEqual(parseArgs(['install', '--profile', 'full', '--pack=a,b', '--dry-run']), { _: ['install'], profile: 'full', pack: 'a,b', 'dry-run': true });
+  assert.deepEqual(parseArgs(['install', '--profile', 'full', '--pack=a,b', '--dry-run']), {
+    _: ['install'],
+    profile: 'full',
+    pack: 'a,b',
+    'dry-run': true,
+  });
 });

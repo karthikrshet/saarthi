@@ -19,10 +19,18 @@ test('cost aggregates usage from transcripts with cache pricing', () => {
   const proj = path.join(dir, 'transcripts', 'proj-a');
   fs.mkdirSync(proj, { recursive: true });
   const now = new Date().toISOString();
-  fs.writeFileSync(path.join(proj, 's.jsonl'), [
-    { timestamp: now, message: { model: 'claude-sonnet-x', usage: { input_tokens: 1_000_000, output_tokens: 0 } } },
-    { timestamp: now, message: { model: 'claude-sonnet-x', usage: { input_tokens: 0, output_tokens: 1_000_000, cache_read_input_tokens: 1_000_000 } } },
-  ].map((e) => JSON.stringify(e)).join('\n'));
+  fs.writeFileSync(
+    path.join(proj, 's.jsonl'),
+    [
+      { timestamp: now, message: { model: 'claude-sonnet-x', usage: { input_tokens: 1_000_000, output_tokens: 0 } } },
+      {
+        timestamp: now,
+        message: { model: 'claude-sonnet-x', usage: { input_tokens: 0, output_tokens: 1_000_000, cache_read_input_tokens: 1_000_000 } },
+      },
+    ]
+      .map((e) => JSON.stringify(e))
+      .join('\n'),
+  );
   const r = cli(['cost', '--transcripts', path.join(dir, 'transcripts'), '--by', 'model', '--json'], dir);
   const j = JSON.parse(r.out);
   assert.equal(j.total.calls, 2);

@@ -10,7 +10,11 @@ test('memory add, reinforce, promote and forget', () => {
   cli(['memory', 'add', 'use zod for validation'], dir);
   const list = cli(['memory', 'list'], dir).out;
   assert.match(list, /Use zod for validation/);
-  const inst = fs.readFileSync(path.join(dir, '.saarthi/memory/instincts.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const inst = fs
+    .readFileSync(path.join(dir, '.saarthi/memory/instincts.jsonl'), 'utf8')
+    .trim()
+    .split('\n')
+    .map((l) => JSON.parse(l));
   assert.equal(inst.length, 1);
   assert.ok(inst[0].confidence >= 0.8);
   cli(['memory', 'promote'], dir);

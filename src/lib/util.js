@@ -194,11 +194,14 @@ export function estimateTokens(text) {
 export function table(rows, headers) {
   const all = headers ? [headers, ...rows] : rows;
   const widths = all[0].map((_, i) => Math.max(...all.map((r) => String(r[i] ?? '').replace(/\x1b\[[0-9;]*m/g, '').length)));
-  const fmt = (r) => r.map((cell, i) => {
-    const s = String(cell ?? '');
-    const visible = s.replace(/\x1b\[[0-9;]*m/g, '').length;
-    return s + ' '.repeat(widths[i] - visible);
-  }).join('  ');
+  const fmt = (r) =>
+    r
+      .map((cell, i) => {
+        const s = String(cell ?? '');
+        const visible = s.replace(/\x1b\[[0-9;]*m/g, '').length;
+        return s + ' '.repeat(widths[i] - visible);
+      })
+      .join('  ');
   const out = [];
   if (headers) {
     out.push(c.bold(fmt(headers)));
