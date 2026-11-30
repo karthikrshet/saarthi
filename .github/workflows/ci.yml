@@ -33,6 +33,63 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
 
+  python:
+    name: python (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests/python -v
+      - name: Ruff
+        if: matrix.python == '3.12'
+        run: pipx run ruff check src/llm tests/python saarthi_dashboard.py && pipx run ruff format --check src/llm tests/python saarthi_dashboard.py
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ESLint
+        run: npx --yes eslint@10 .
+      - name: Prettier
+        run: npx --yes prettier@3 --check "**/*.{js,cjs,json}"
+      - name: Markdownlint
+        run: npx --yes markdownlint-cli2@0.18 "**/*.md" "#node_modules"
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conventional commits
+        run: npx --yes @commitlint/cli@19 --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
   quality:
     runs-on: ubuntu-latest
     permissions:
@@ -47,13 +104,16 @@ jobs:
         run: npm run validate
       - name: Skill trigger evals
         run: npm run eval
-      - name: Plugin manifests are up to date
-        run: npm run build:plugins -- --check
-      - name: Saarthi Shield (self-scan)
-        run: node bin/saarthi.js scan --path . --repo-mode --sarif shield.sarif --fail-on high
+      - name: Generated files are up to date
+        run: npm run build:plugins -- --check && npm run build:docs -- --check
+      - name: Saarthi Shield (self-scan via the published action)
+        uses: ./
+        with:
+          path: .
+          fail-on: high
       - name: Upload Shield results
         if: always()
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: shield.sarif
+          sarif_file: saarthi-shield.sarif
           category: saarthi-shield
