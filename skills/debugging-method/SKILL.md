@@ -1,6 +1,6 @@
 ---
 name: debugging-method
-description: "Systematic debugging: reproduce, read the error, hypothesise, run discriminating experiments, fix the root cause, add a regression test."
+description: "Systematic debugging when something is broken, throws an error, or works locally but fails in CI or production: reproduce, hypothesise, run discriminating experiments, fix the root cause, add a regression test."
 tags: [core, quality]
 ---
 
