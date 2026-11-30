@@ -36,3 +36,13 @@ test('cost aggregates usage from transcripts with cache pricing', () => {
   assert.equal(j.total.calls, 2);
   assert.equal(Number(j.total.cost.toFixed(2)), 3 + 15 + 0.3);
 });
+
+test('every install target has a context-budget layout', async () => {
+  const { TARGETS } = await import('../src/targets/index.js');
+  for (const id of Object.keys(TARGETS)) {
+    const dir = tmpProject();
+    cli(['install', '--target', id], dir);
+    const r = cli(['budget', '--json', '--harness', id], dir);
+    assert.equal(r.code, 0, `${id}: ${r.out}`);
+  }
+});

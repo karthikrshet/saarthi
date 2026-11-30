@@ -31,6 +31,21 @@ const HARNESS_LAYOUT = {
   kiro: { ruleDirs: ['.kiro/steering'], mcp: ['.kiro/settings/mcp.json'] },
   antigravity: { ruleDirs: ['.agent/rules'] },
   zed: { memory: ['.rules'] },
+  trae: { memory: ['.trae/rules/project_rules.md'] },
+  codebuddy: {
+    memory: ['CODEBUDDY.md'],
+    descriptions: { '.codebuddy/agents': 'agents', '.codebuddy/skills': 'skills', '.codebuddy/commands': 'commands' },
+  },
+  qoder: {
+    ruleDirs: ['.qoder/rules'],
+    descriptions: { '.qoder/agents': 'agents', '.qoder/skills': 'skills', '.qoder/commands': 'commands' },
+  },
+  kimi: { memory: ['AGENTS.md'], descriptions: { '.kimi/agents': 'agents', '.kimi/skills': 'skills', '.kimi/commands': 'commands' } },
+  grok: { memory: ['.grok/GROK.md'], descriptions: { '.grok/agents': 'agents', '.grok/skills': 'skills', '.grok/commands': 'commands' } },
+  hermes: { memory: ['AGENTS.md'], descriptions: { '.hermes/skills': 'skills', '.hermes/commands': 'commands' } },
+  pi: { memory: ['AGENTS.md'], descriptions: { '.pi/skills': 'skills', '.pi/commands': 'commands' } },
+  openclaw: { memory: ['AGENTS.md'], descriptions: { '.openclaw/skills': 'skills' } },
+  adal: { memory: ['AGENTS.md'], descriptions: { '.adal/agents': 'agents', '.adal/skills': 'skills', '.adal/commands': 'commands' } },
 };
 
 function isAlwaysOn(meta) {
