@@ -9,7 +9,7 @@ permissions:
   id-token: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,13 +17,23 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: npm test
-      - run: npm run build:plugins -- --check
-      - name: Publish to npm with provenance
+      - name: Verify
+        run: npm run check
+      - name: Tag matches package version
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: Release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ && on {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "See CHANGELOG.md" > notes.md
+      - name: Package tarball
+        run: npm pack
+      - name: GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --title "Saarthi $GITHUB_REF_NAME" --notes-file notes.md saarthi-harness-*.tgz
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish to npm (skipped until NPM_TOKEN is configured)
+        if: env.NODE_AUTH_TOKEN != ''
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
