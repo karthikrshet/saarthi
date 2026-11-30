@@ -40,16 +40,16 @@ the parts that matter with hooks:
 
 | | |
 |---|---|
-| 🧭 **Plan before code** | `planner` and `architect` agents, `/plan`, `/multi-plan` |
-| 🧪 **Test-driven by default** | `tdd-guide` agent, `tdd-workflow` skill, `/tdd`, a stop-hook that asks for verification |
-| 🔍 **Fresh-context review** | `code-reviewer`, `security-reviewer` and 12 language reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
-| 🧠 **Memory that compounds** | Session summaries, resume, and *instincts* — corrections that gain confidence each time they repeat |
-| 🛡️ **Guardrails** | Hooks block `rm -rf /`, force-pushes to `main`, `curl \| sh`, secrets in files, edits to `.env` and lockfiles |
-| 🔐 **Saarthi Shield** | Scans your agent config for leaked keys, risky permissions, unpinned MCP servers and prompt injection (SARIF for GitHub code scanning) |
-| 💸 **Cost & context control** | `saarthi budget` per harness, `saarthi cost` from real transcripts, pre-compact snapshots |
-| 🌐 **One source, many harnesses** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen Code, Antigravity, Zed, Kimi, Trae, CodeBuddy, Qoder, Grok, Hermes, Pi, OpenClaw, AdaL |
-| 🔁 **Cross-model review** | `/multi-review` and the Python `saarthi-llm review` send one diff to Claude, OpenAI, Gemini and Ollama in parallel and merge the findings |
-| 📊 **Local dashboard** | `python saarthi_dashboard.py` — memory, instincts, sessions and token usage in your browser |
+| **Plan before code** | `planner` and `architect` agents, `/plan`, `/multi-plan` |
+| **Test-driven by default** | `tdd-guide` agent, `tdd-workflow` skill, `/tdd`, a stop-hook that asks for verification |
+| **Fresh-context review** | `code-reviewer`, `security-reviewer` and 12 language reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
+| **Memory that compounds** | Session summaries, resume, and *instincts* — corrections that gain confidence each time they repeat |
+| **Guardrails** | Hooks block `rm -rf /`, force-pushes to `main`, `curl \| sh`, secrets in files, edits to `.env` and lockfiles |
+| **Saarthi Shield** | Scans your agent config for leaked keys, risky permissions, unpinned MCP servers and prompt injection (SARIF for GitHub code scanning) |
+| **Cost & context control** | `saarthi budget` per harness, `saarthi cost` from real transcripts, pre-compact snapshots |
+| **One source, many harnesses** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen Code, Antigravity, Zed, Kimi, Trae, CodeBuddy, Qoder, Grok, Hermes, Pi, OpenClaw, AdaL |
+| **Cross-model review** | `/multi-review` and the Python `saarthi-llm review` send one diff to Claude, OpenAI, Gemini and Ollama in parallel and merge the findings |
+| **Local dashboard** | `python saarthi_dashboard.py` — memory, instincts, sessions and token usage in your browser |
 
 ## What's inside
 
@@ -234,28 +234,30 @@ CRITICAL/HIGH — usable as a CI gate. See [src/llm/README.md](src/llm/README.md
 
 | Harness | Agents | Skills | Commands | Rules | Hooks | MCP |
 |---|---|---|---|---|---|---|
-| Claude Code | ✅ native | ✅ native | ✅ native | ✅ `CLAUDE.md` imports | ✅ native | ✅ `.mcp.json` |
-| Codex | 🟡 indexed in `AGENTS.md` | ✅ native | ✅ prompts | ✅ `AGENTS.md` | ❌ | ✅ `config.toml` |
-| Cursor | 🟡 agent-requested rules | 🟡 agent-requested rules | ✅ native | ✅ `.mdc` | 🟡 shell + edit hooks | ✅ |
-| OpenCode | ✅ subagents | ✅ native | ✅ native | ✅ `AGENTS.md` | ❌ | ✅ |
-| Gemini CLI | 🟡 context files | 🟡 context files | ✅ `.toml` | ✅ `GEMINI.md` | ❌ | ✅ |
-| GitHub Copilot | ✅ custom agents | 🟡 | ✅ prompt files | ✅ instructions | ❌ | ✅ `.vscode/mcp.json` |
-| Windsurf | 🟡 model-decision rules | 🟡 | ✅ workflows | ✅ | ❌ | global only |
-| Kiro | 🟡 manual steering | 🟡 | 🟡 | ✅ steering | ❌ | ✅ |
-| Qwen Code | ✅ | 🟡 | ✅ `.toml` | ✅ `QWEN.md` | ❌ | ✅ |
-| Antigravity | 🟡 rules | ✅ | ✅ workflows | ✅ | ❌ | global only |
-| Zed | 🟡 index | 🟡 index | ❌ | ✅ `.rules` | ❌ | settings |
-| CodeBuddy ᵇ | ✅ | ✅ | ✅ | ✅ `CODEBUDDY.md` | ❌ | manual |
-| Qoder ᵇ | ✅ | ✅ | ✅ | ✅ `.qoder/rules` | ❌ | manual |
-| Kimi Code ᵇ | ✅ | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Grok CLI ᵇ | ✅ | ✅ | ✅ | ✅ `GROK.md` | ❌ | manual |
-| AdaL ᵇ | ✅ | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Hermes Agent ᵇ | 🟡 index | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Pi ᵇ | 🟡 index | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| OpenClaw ᵇ | 🟡 index | ✅ | ❌ | ✅ `AGENTS.md` | ❌ | manual |
-| Trae ᵇ | 🟡 index | 🟡 index | ❌ | ✅ `project_rules.md` | ❌ | manual |
+| [Claude Code](.claude/README.md) | Native | Native | Native | Yes: `CLAUDE.md` imports | Native | Yes: `.mcp.json` |
+| [Codex](.codex/README.md) | Partial: indexed in `AGENTS.md` | Native | Yes: prompts | Yes: `AGENTS.md` | No | Yes: `config.toml` |
+| [Cursor](.cursor/README.md) | Partial: agent-requested rules | Partial: agent-requested rules | Native | Yes: `.mdc` | Partial: shell + edit hooks | Yes |
+| [OpenCode](.opencode/README.md) | Yes: subagents | Native | Native | Yes: `AGENTS.md` | No | Yes |
+| [Gemini CLI](.gemini/README.md) | Partial: context files | Partial: context files | Yes: `.toml` | Yes: `GEMINI.md` | No | Yes |
+| GitHub Copilot | Yes: custom agents | Partial | Yes: prompt files | Yes: instructions | No | Yes: `.vscode/mcp.json` |
+| [Windsurf](.windsurf/README.md) | Partial: model-decision rules | Partial | Yes: workflows | Yes | No | global only |
+| [Kiro](.kiro/README.md) | Partial: manual steering | Partial | Partial | Yes: steering | No | Yes |
+| [Qwen Code](.qwen/README.md) | Yes | Partial | Yes: `.toml` | Yes: `QWEN.md` | No | Yes |
+| [Antigravity](.agent/README.md) | Partial: rules | Yes | Yes: workflows | Yes | No | global only |
+| [Zed](.zed/README.md) | Partial: index | Partial: index | No | Yes: `.rules` | No | settings |
+| [CodeBuddy](.codebuddy/README.md) * | Yes | Yes | Yes | Yes: `CODEBUDDY.md` | No | manual |
+| [Qoder](.qoder/README.md) * | Yes | Yes | Yes | Yes: `.qoder/rules` | No | manual |
+| [Kimi Code](.kimi/README.md) * | Yes | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Grok CLI](.grok/README.md) * | Yes | Yes | Yes | Yes: `GROK.md` | No | manual |
+| [AdaL](.adal/README.md) * | Yes | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Hermes Agent](.hermes/README.md) * | Partial: index | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Pi](.pi/README.md) * | Partial: index | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [OpenClaw](.openclaw/README.md) * | Partial: index | Yes | No | Yes: `AGENTS.md` | No | manual |
+| [Trae](.trae/README.md) * | Partial: index | Partial: index | No | Yes: `project_rules.md` | No | manual |
 
-ᵇ Best-effort: these tools' file layouts are young and change often. The installer warns, and fixes are very welcome.
+\* Best-effort: these tools' file layouts are young and change often. The installer warns, and fixes are very welcome.
+
+Each harness folder in this repository (for example [`.kimi/`](.kimi/README.md) or [`.kiro/`](.kiro/README.md)) has a generated guide listing exactly which files Saarthi writes for that tool.
 
 The installer prints these limits for the targets you choose.
 
