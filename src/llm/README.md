@@ -1,7 +1,7 @@
 # saarthi-llm (Python)
 
 A dependency-free LLM client for **Claude, OpenAI, Gemini and Ollama**, a **cross-model review** CLI, and a
-**local dashboard** for Saarthi memory and usage. Python 3.9+, standard library only.
+**local dashboard** for Saarthi memory and usage. Python 3.10+, standard library only.
 
 ```bash
 pip install -e .            # from the repo root, or run the modules directly

@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        python: ['3.9', '3.12']
+        python: ['3.10', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +47,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests/python -v
       - name: Ruff
-        if: matrix.python == '3.12'
+        if: matrix.python == '3.13'
         run: pipx run ruff check src/llm tests/python saarthi_dashboard.py && pipx run ruff format --check src/llm tests/python saarthi_dashboard.py
 
   lint:

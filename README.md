@@ -201,7 +201,7 @@ Modes live in `contexts/`, playbooks in `workflows/`. Both install into `.saarth
 ## Python: cross-model review and dashboard
 
 ```bash
-pip install -e .                                   # stdlib only, Python 3.9+
+pip install -e .                                   # stdlib only, Python 3.10+
 git diff origin/main...HEAD | saarthi-llm review --diff - --providers anthropic,openai,gemini
 python saarthi_dashboard.py --project ~/code/my-app   # http://127.0.0.1:8765
 ```
