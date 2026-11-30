@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ROOT } from './helpers.js';
 import assert from 'node:assert/strict';
 import { loadCatalog, loadProfiles, select } from '../src/lib/catalog.js';
 import { validateCatalog } from '../src/commands/authoring.js';
@@ -46,6 +47,6 @@ test('unknown profile and pack fail loudly', () => {
 
 test('generated plugin manifests are in sync with the source', async () => {
   const { spawnSync } = await import('node:child_process');
-  const r = spawnSync(process.execPath, ['scripts/build-plugins.js', '--check'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, ['scripts/build-plugins.js', '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });

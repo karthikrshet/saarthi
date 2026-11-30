@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scanPath, grade } from '../src/commands/scan.js';
-import { tmpProject, cli } from './helpers.js';
+import { tmpProject, cli, ROOT } from './helpers.js';
 
 test('shield finds secrets, risky permissions, MCP issues and injection', () => {
   const dir = tmpProject({
@@ -31,7 +31,7 @@ test('shield never prints full secrets', () => {
 });
 
 test('the bundled catalog passes its own shield scan', () => {
-  const { findings } = scanPath(new URL('..', import.meta.url).pathname, { repoMode: true });
+  const { findings } = scanPath(ROOT, { repoMode: true });
   const serious = findings.filter((f) => f.severity === 'critical' || f.severity === 'high');
   assert.deepEqual(serious, []);
 });
