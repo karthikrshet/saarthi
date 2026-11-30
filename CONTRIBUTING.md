@@ -1,0 +1,41 @@
+# Contributing to Saarthi
+
+Thanks for helping! Saarthi grows through well-written skills, agents and adapters.
+
+## Setup
+
+```bash
+git clone https://github.com/karthikrshet/saarthi && cd saarthi
+node --version   # 18 or newer; no npm install needed (zero dependencies)
+npm test
+```
+
+## Adding a component
+
+| Kind | Command | Guide |
+|---|---|---|
+| Skill | `node bin/saarthi.js new skill <name>` | [docs/guide-authoring.md](docs/guide-authoring.md#skills) |
+| Agent | `node bin/saarthi.js new agent <name>` | [docs/guide-authoring.md](docs/guide-authoring.md#agents) |
+| Command | `node bin/saarthi.js new command <name>` | [docs/guide-authoring.md](docs/guide-authoring.md#commands) |
+| Rule | `node bin/saarthi.js new rule <name> --pack <pack>` | [docs/guide-authoring.md](docs/guide-authoring.md#rules) |
+| Hook | add a script in `hooks/scripts/*.cjs` + an entry in `hooks/registry.json` + tests in `tests/hooks.test.js` | [docs/architecture.md](docs/architecture.md) |
+| Harness adapter | add an entry to `src/targets/index.js` | [docs/architecture.md](docs/architecture.md) |
+
+## Quality bar
+
+- Content is original and specific: concrete steps, real commands, honest anti-patterns. No filler.
+- New tags go in `schemas/tags.json`.
+- Every skill has at least one case in `evals/skill-triggers.json`.
+
+## Before you open a PR
+
+```bash
+npm run validate        # schema + naming + references
+npm run eval            # trigger evals ≥ 80%, collision report
+npm test                # full suite incl. install/uninstall for every harness
+npm run build:plugins   # regenerate plugin manifests
+npm run readme:counts   # refresh counts in READMEs
+```
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(skills): add webhook-retries skill`).
+One component per commit is ideal.
