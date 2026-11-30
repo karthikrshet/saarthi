@@ -41,7 +41,7 @@ export function loadCatalog(root = PKG_ROOT) {
     }
   }
 
-  const hooksManifest = readJSON(path.join(root, 'hooks', 'hooks.json'), { hooks: [] });
+  const hooksManifest = readJSON(path.join(root, 'hooks', 'registry.json'), { hooks: [] });
   catalog.hooks = hooksManifest.hooks || [];
 
   const mcpDir = path.join(root, 'mcp-configs');
@@ -58,7 +58,7 @@ function listMd(dir) {
   if (!exists(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
+    .filter((f) => f.endsWith('.md') && f !== 'README.md')
     .sort()
     .map((f) => path.join(dir, f));
 }
