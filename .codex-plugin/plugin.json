@@ -1,0 +1,27 @@
+{
+  "name": "saarthi",
+  "version": "1.0.0",
+  "description": "Agent harness: 68 agents, 149 skills, 84 commands, 13 hooks, memory, security shield and cost tracking.",
+  "author": {
+    "name": "Karthik Rajesh Shet",
+    "url": "https://karthikshet.com"
+  },
+  "homepage": "https://github.com/karthikrshet/saarthi",
+  "repository": "https://github.com/karthikrshet/saarthi",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "skills",
+    "tdd",
+    "code-review",
+    "security"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Saarthi",
+    "shortDescription": "Skills, workflows and guardrails for coding agents",
+    "developerName": "Karthik Rajesh Shet",
+    "category": "Productivity"
+  }
+}
