@@ -41,14 +41,14 @@ function hookCmd(h, ctx, envVar) {
   return envVar ? `node "$${envVar}/${file}"` : `node ${file}`;
 }
 
-function agentIndex(sel) {
+function agentIndex(sel, { skills = true } = {}) {
   const lines = [];
   if (sel.agents.length) {
     lines.push('## Specialist agents', '', 'Delegate to these roles when the task matches. Each lives in its own file.', '');
     for (const a of sel.agents) lines.push(`- **${a.name}** — ${oneLine(a.description)}`);
     lines.push('');
   }
-  if (sel.skills.length) {
+  if (skills && sel.skills.length) {
     lines.push('## Skills (load on demand)', '', 'Open the SKILL.md only when the description matches the task.', '');
     for (const s of sel.skills) lines.push(`- **${s.name}** — ${oneLine(s.description)}`);
     lines.push('');
@@ -111,7 +111,7 @@ export const TARGETS = {
       for (const s of sel.skills) ops.push(...skillFiles(s, '.codex/skills'));
       for (const a of sel.agents) ops.push({ type: 'file', path: `.codex/agents/${a.name}.md`, content: a.text });
       for (const cmd of sel.commands) ops.push({ type: 'file', path: `.codex/prompts/${cmd.name}.md`, content: stringifyFrontmatter(strip(cmd.meta, ['description', 'argument-hint']), cmd.body) });
-      ops.push({ type: 'block', path: 'AGENTS.md', id: 'core', content: `${HEADER}\n${rulesInline(sel)}\n\n${agentIndex(sel)}\nAgent role files: \`.codex/agents/\`. Skills: \`.codex/skills/\`.` });
+      ops.push({ type: 'block', path: 'AGENTS.md', id: 'core', content: `${HEADER}\n${rulesInline(sel)}\n\n${agentIndex(sel, { skills: false })}\nAgent role files: \`.codex/agents/\`. Skills load natively from \`.codex/skills/\`.` });
       if (Object.keys(sel.mcp).length) {
         const toml = Object.entries(sel.mcp).map(([id, c]) => {
           const lines = [`[mcp_servers.${id}]`];
@@ -158,7 +158,7 @@ export const TARGETS = {
       for (const a of sel.agents) ops.push({ type: 'file', path: `.opencode/agent/${a.name}.md`, content: stringifyFrontmatter({ description: oneLine(a.description), mode: 'subagent' }, a.body) });
       for (const s of sel.skills) ops.push(...skillFiles(s, '.opencode/skill'));
       for (const cmd of sel.commands) ops.push({ type: 'file', path: `.opencode/command/${cmd.name}.md`, content: stringifyFrontmatter({ description: oneLine(cmd.description) }, cmd.body) });
-      ops.push({ type: 'block', path: 'AGENTS.md', id: 'core', content: `${HEADER}\n${rulesInline(sel)}\n\n${agentIndex(sel)}` });
+      ops.push({ type: 'block', path: 'AGENTS.md', id: 'core', content: `${HEADER}\n${rulesInline(sel)}\n\n${agentIndex(sel, { skills: false })}` });
       for (const [id, cfg] of Object.entries(sel.mcp)) {
         const value = cfg.url ? { type: 'remote', url: cfg.url, enabled: true } : { type: 'local', command: [cfg.command, ...(cfg.args || [])], enabled: true };
         ops.push({ type: 'json', path: 'opencode.json', pointer: ['mcp'], key: id, value });
