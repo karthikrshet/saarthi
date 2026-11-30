@@ -1,0 +1,17 @@
+{
+  "name": "saarthi",
+  "description": "Saarthi — the charioteer for your coding agents.",
+  "owner": {
+    "name": "Karthik Rajesh Shet",
+    "url": "https://karthikshet.com"
+  },
+  "plugins": [
+    {
+      "name": "saarthi",
+      "source": "./",
+      "description": "Agent harness: 68 agents, 149 skills, 84 commands, 13 hooks, memory, security shield and cost tracking.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}
