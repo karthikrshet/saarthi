@@ -1,0 +1,10 @@
+---
+description: Project conventions for this repository
+globs:
+alwaysApply: true
+---
+
+- Stack: …
+- Test command: …
+- Follow plan → test → implement → review → verify for any multi-file change.
+- Never read or print `.env` files.
