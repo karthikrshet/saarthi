@@ -146,6 +146,7 @@ export function removeEntries(entries, { base, force = false, dryRun = false }) 
       if (!dryRun) {
         if (next.trim() === '' || next.trim() === '#') {
           fs.rmSync(abs);
+          pruneEmptyDirs(path.dirname(abs), base);
         } else writeFile(abs, next);
       }
       report.removed++;
@@ -173,8 +174,10 @@ export function removeEntries(entries, { base, force = false, dryRun = false }) 
     if (!j || dryRun) continue;
     cleanEmpty(j);
     const abs = path.join(base, p);
-    if (Object.keys(j).length === 0) fs.rmSync(abs, { force: true });
-    else writeJSON(abs, j);
+    if (Object.keys(j).length === 0 || (Object.keys(j).length === 1 && j.version !== undefined && p.endsWith('hooks.json'))) {
+      fs.rmSync(abs, { force: true });
+      pruneEmptyDirs(path.dirname(abs), base);
+    } else writeJSON(abs, j);
   }
   return report;
 }
