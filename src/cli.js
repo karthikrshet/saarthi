@@ -9,7 +9,7 @@ import { contextCmd, workflowCmd } from './commands/playbooks.js';
 import { TARGETS } from './targets/index.js';
 
 const HELP = `
-${c.bold('🏹 Saarthi')} ${c.dim('v' + PKG.version)} — the charioteer for your coding agents
+${c.bold('Saarthi')} ${c.dim('v' + PKG.version)} — the charioteer for your coding agents
 
 ${c.bold('Usage')}  saarthi <command> [options]
 

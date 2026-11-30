@@ -137,7 +137,7 @@ export async function setup(args) {
   }
 
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  console.log(c.bold('\n🏹 Saarthi setup\n'));
+  console.log(c.bold('\nSaarthi setup\n'));
   console.log(c.dim(`Project: ${base}\n`));
 
   const profNames = Object.keys(profiles.profiles);

@@ -88,7 +88,7 @@ main{{max-width:1000px;margin:auto;padding:24px}} h1{{color:var(--accent);margin
 table{{width:100%;border-collapse:collapse}} td,th{{text-align:left;padding:6px 8px;border-bottom:1px solid #2c2a5c;vertical-align:top}} th{{color:var(--muted);font-weight:500}}
 code{{background:#0c0b22;padding:2px 6px;border-radius:6px}}
 </style>
-<main><h1>🏹 Saarthi</h1><div class=muted>{e(data["project"])}</div>
+<main><h1>Saarthi</h1><div class=muted>{e(data["project"])}</div>
 <div class=card><h2>Install</h2>{install_html}</div>
 <div class="card kpis">
 <div class=kpi><span class=muted>Sessions</span><b>{len(data["sessions"])}</b></div>
