@@ -105,7 +105,7 @@ jobs:
       - name: Skill trigger evals
         run: npm run eval
       - name: Generated files are up to date
-        run: npm run build:plugins -- --check && npm run build:docs -- --check
+        run: npm run build:plugins -- --check && npm run build:docs -- --check && npm run build:guides -- --check
       - name: Saarthi Shield (self-scan via the published action)
         uses: ./
         with:

@@ -45,7 +45,8 @@
     "build:docs": "node scripts/build-docs.js",
     "test:py": "python3 -m unittest discover -s tests/python",
     "lint": "npx --yes eslint@10 . && npx --yes prettier@3 --check \"**/*.{js,cjs,json}\" && npx --yes markdownlint-cli2@0.18 \"**/*.md\" \"#node_modules\"",
-    "check": "npm run validate && npm run eval && npm test && npm run build:plugins -- --check && npm run build:docs -- --check"
+    "check": "npm run validate && npm run eval && npm test && npm run build:plugins -- --check && npm run build:docs -- --check && npm run build:guides -- --check",
+    "build:guides": "node scripts/build-harness-guides.js"
   },
   "keywords": [
     "ai-agents",
