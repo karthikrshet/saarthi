@@ -1,0 +1,68 @@
+{
+  "$schema": "../schemas/profiles.schema.json",
+  "profiles": {
+    "minimal": {
+      "description": "Safety + memory only: core agents, guard hooks, session summaries. Smallest context cost.",
+      "tags": ["core"],
+      "rules": ["common"],
+      "hooks": ["guard-bash", "secret-guard", "protect-files", "session-start", "session-end"],
+      "mcp": []
+    },
+    "standard": {
+      "description": "Recommended: plan → test → implement → review → verify → remember loop, quality + security hooks, chrome-devtools MCP.",
+      "tags": ["core", "workflow", "quality", "testing", "security", "review", "git", "memory", "context", "docs", "architecture"],
+      "rules": ["common"],
+      "hooks": ["guard-bash", "secret-guard", "protect-files", "mcp-guard", "format-on-edit", "debug-leftovers", "typecheck-nudge", "session-start", "session-end", "learn-instincts", "pre-compact", "context-guard"],
+      "mcp": ["chrome-devtools"]
+    },
+    "full": {
+      "description": "Everything: all agents, skills, commands, rule packs and hooks. Use with care — highest context cost.",
+      "tags": ["*"],
+      "rules": ["*"],
+      "hooks": ["*"],
+      "mcp": ["chrome-devtools"]
+    },
+    "research": {
+      "description": "Research, writing and business workflows with memory — for non-coding sessions.",
+      "tags": ["core", "research", "docs", "content", "business", "product", "memory", "context"],
+      "rules": ["common"],
+      "hooks": ["session-start", "session-end", "learn-instincts", "context-guard"],
+      "mcp": []
+    }
+  },
+  "packs": {
+    "typescript": { "description": "TypeScript/JavaScript reviewers, skills and rules", "tags": ["typescript"], "rules": ["typescript"] },
+    "python": { "description": "Python reviewers, skills and rules", "tags": ["python"], "rules": ["python"] },
+    "golang": { "description": "Go reviewers, skills and rules", "tags": ["golang"], "rules": ["golang"] },
+    "rust": { "description": "Rust reviewers, skills and rules", "tags": ["rust"], "rules": ["rust"] },
+    "java": { "description": "Java/Kotlin + Spring reviewers, skills and rules", "tags": ["java", "kotlin"], "rules": ["java"] },
+    "csharp": { "description": "C# / .NET reviewer and rules", "tags": ["csharp"], "rules": ["csharp"] },
+    "php": { "description": "PHP / Laravel reviewer and rules", "tags": ["php"], "rules": ["php"] },
+    "ruby": { "description": "Ruby / Rails reviewer and rules", "tags": ["ruby"], "rules": ["ruby"] },
+    "swift": { "description": "Swift / iOS reviewer and rules", "tags": ["swift", "mobile"], "rules": ["swift"] },
+    "nestjs": { "description": "NestJS modules, DI, guards and testing", "tags": ["nestjs", "typescript", "backend"], "rules": ["typescript", "nestjs"] },
+    "frontend": { "description": "React/Next.js, accessibility, design systems, web performance", "tags": ["frontend", "accessibility", "design", "performance"], "rules": ["frontend"] },
+    "backend": { "description": "API design, databases, caching, queues, observability", "tags": ["backend", "api", "database", "observability", "performance"], "rules": ["backend"] },
+    "database": { "description": "Schema design, migrations, query tuning", "tags": ["database"], "rules": ["backend"] },
+    "mobile": { "description": "React Native / Flutter / native mobile", "tags": ["mobile"], "rules": [] },
+    "devops": { "description": "Docker, CI/CD, Kubernetes, Terraform, cloud, incidents", "tags": ["devops", "cloud", "observability"], "rules": ["devops"] },
+    "data-ml": { "description": "Data pipelines, ML training/eval, notebooks", "tags": ["data-ml"], "rules": ["python"] },
+    "ai-agents": { "description": "LLM apps, MCP servers, RAG, agent evals, prompt caching", "tags": ["ai-agents"], "rules": ["ai-agents"], "mcp": ["context7"] },
+    "payments": { "description": "Payment gateways, webhooks, idempotency, reconciliation (Razorpay, Stripe, PhonePe, Cashfree)", "tags": ["payments", "fintech-india"], "rules": ["payments"] },
+    "content": { "description": "Technical writing, launch posts, docs sites", "tags": ["content", "docs"], "rules": [] },
+    "business": { "description": "Investor materials, PRDs, pricing, GTM", "tags": ["business", "product"], "rules": [] },
+    "i18n": { "description": "Internationalisation and localisation", "tags": ["i18n"], "rules": [] },
+    "mcp-github": { "description": "GitHub MCP server", "tags": [], "mcp": ["github"] },
+    "mcp-context7": { "description": "Context7 up-to-date library docs", "tags": [], "mcp": ["context7"] },
+    "mcp-playwright": { "description": "Playwright browser automation", "tags": [], "mcp": ["playwright"] },
+    "mcp-postgres": { "description": "Postgres (uses $DATABASE_URL)", "tags": [], "mcp": ["postgres"] },
+    "mcp-sentry": { "description": "Sentry errors", "tags": [], "mcp": ["sentry"] },
+    "mcp-linear": { "description": "Linear issues", "tags": [], "mcp": ["linear"] },
+    "mcp-supabase": { "description": "Supabase (read-only)", "tags": [], "mcp": ["supabase"] },
+    "mcp-razorpay": { "description": "Razorpay (uses $RAZORPAY_KEY_ID/$RAZORPAY_KEY_SECRET)", "tags": [], "mcp": ["razorpay"] },
+    "mcp-stripe": { "description": "Stripe", "tags": [], "mcp": ["stripe"] },
+    "mcp-vercel": { "description": "Vercel deployments", "tags": [], "mcp": ["vercel"] },
+    "mcp-thinking": { "description": "Sequential thinking", "tags": [], "mcp": ["sequential-thinking"] },
+    "mcp-memory": { "description": "Knowledge-graph memory", "tags": [], "mcp": ["memory-graph"] }
+  }
+}
