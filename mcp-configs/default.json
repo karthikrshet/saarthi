@@ -1,0 +1,6 @@
+{
+  "description": "Default MCP server. Installed by every profile except minimal.",
+  "servers": {
+    "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"] }
+  }
+}

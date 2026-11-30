@@ -1,0 +1,17 @@
+{
+  "description": "Opt-in MCP servers. Enable with a pack or `--pack mcp-<name>`. Versions are pinned; bump them deliberately. Secrets are referenced by env var name, never inline.",
+  "servers": {
+    "github": { "url": "https://api.githubcopilot.com/mcp/" },
+    "context7": { "command": "npx", "args": ["-y", "@upstash/context7-mcp@latest"] },
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp@latest"] },
+    "postgres": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres@latest", "${DATABASE_URL}"] },
+    "sequential-thinking": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-sequential-thinking@latest"] },
+    "memory-graph": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory@latest"] },
+    "sentry": { "url": "https://mcp.sentry.dev/mcp" },
+    "linear": { "url": "https://mcp.linear.app/mcp" },
+    "supabase": { "command": "npx", "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only"] },
+    "razorpay": { "command": "npx", "args": ["-y", "@razorpay/mcp-server@latest"], "env": { "RAZORPAY_KEY_ID": "${RAZORPAY_KEY_ID}", "RAZORPAY_KEY_SECRET": "${RAZORPAY_KEY_SECRET}" } },
+    "stripe": { "url": "https://mcp.stripe.com" },
+    "vercel": { "url": "https://mcp.vercel.com" }
+  }
+}
