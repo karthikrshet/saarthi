@@ -1,0 +1,10 @@
+{
+  "labels": [],
+  "comment": "",
+  "fixWithAI": true,
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax"],
+  "instructions": "Saarthi is a zero-dependency Node CLI plus Markdown content (agents, skills, commands, rules). Prioritise: reversible installs, hook safety (no secrets printed, fast, CommonJS), and skill descriptions that trigger precisely.",
+  "ignorePatterns": "hooks/hooks.json\n.claude-plugin/**\n.codex-plugin/**\n.agents/plugins/**\npackage-lock.json",
+  "patternRepositories": []
+}
