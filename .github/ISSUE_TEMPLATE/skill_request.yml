@@ -1,0 +1,14 @@
+name: Skill or agent request
+description: Propose a new skill, agent or command
+labels: [content]
+body:
+  - type: input
+    id: name
+    attributes: { label: Proposed name (kebab-case) }
+  - type: textarea
+    id: when
+    attributes: { label: When should it trigger?, description: Write the prompts a user would type. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What should the agent do?, description: Procedure, checks, anti-patterns. }
