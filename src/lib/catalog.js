@@ -7,7 +7,7 @@ import { PKG_ROOT, exists, readText, readJSON, parseFrontmatter, walk } from './
  * Kinds: agent, skill, command, rule, hook, mcp.
  */
 export function loadCatalog(root = PKG_ROOT) {
-  const catalog = { root, agents: [], skills: [], commands: [], rules: [], hooks: [], mcp: {} };
+  const catalog = { root, agents: [], skills: [], commands: [], rules: [], hooks: [], mcp: {}, contexts: [], workflows: [] };
 
   for (const file of listMd(path.join(root, 'agents'))) {
     catalog.agents.push(item('agent', file, root));
@@ -28,6 +28,14 @@ export function loadCatalog(root = PKG_ROOT) {
   for (const file of listMd(path.join(root, 'commands'))) {
     catalog.commands.push(item('command', file, root));
   }
+  // Aliases for renamed commands; tagged `legacy` so only the full profile (or the legacy pack) installs them.
+  for (const file of listMd(path.join(root, 'legacy-command-shims'))) {
+    const it = item('command', file, root);
+    it.legacy = true;
+    catalog.commands.push(it);
+  }
+  for (const file of listMd(path.join(root, 'contexts'))) catalog.contexts.push(item('context', file, root));
+  for (const file of listMd(path.join(root, 'workflows'))) catalog.workflows.push(item('workflow', file, root));
 
   const rulesDir = path.join(root, 'rules');
   if (exists(rulesDir)) {
@@ -46,7 +54,10 @@ export function loadCatalog(root = PKG_ROOT) {
 
   const mcpDir = path.join(root, 'mcp-configs');
   if (exists(mcpDir)) {
-    for (const f of fs.readdirSync(mcpDir).filter((f) => f.endsWith('.json')).sort()) {
+    for (const f of fs
+      .readdirSync(mcpDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort()) {
       const cfg = readJSON(path.join(mcpDir, f), {});
       Object.assign(catalog.mcp, cfg.servers || {});
     }
@@ -97,9 +108,9 @@ export function select(catalog, profiles, { profile = 'standard', packs = [], on
     commands: want('commands') ? catalog.commands.filter(match) : [],
     rules: want('rules') ? catalog.rules.filter((r) => all || rulePacks.has(r.pack)) : [],
     hooks: want('hooks') ? catalog.hooks.filter((h) => hookIds.has('*') || hookIds.has(h.id)) : [],
-    mcp: want('mcp')
-      ? Object.fromEntries(Object.entries(catalog.mcp).filter(([id]) => mcpIds.has('*') || mcpIds.has(id)))
-      : {},
+    contexts: want('contexts') && (prof.contexts || packs.some((p) => profiles.packs[p].contexts)) ? catalog.contexts : [],
+    workflows: want('workflows') && (prof.workflows || packs.some((p) => profiles.packs[p].workflows)) ? catalog.workflows : [],
+    mcp: want('mcp') ? Object.fromEntries(Object.entries(catalog.mcp).filter(([id]) => mcpIds.has('*') || mcpIds.has(id))) : {},
   };
 }
 
