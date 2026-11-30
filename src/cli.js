@@ -6,6 +6,7 @@ import { budget, cost } from './commands/insight.js';
 import { memory } from './commands/memory.js';
 import { scaffold, validate, catalog, evalTriggers } from './commands/authoring.js';
 import { contextCmd, workflowCmd } from './commands/playbooks.js';
+import { status, hooks, skills } from './commands/status.js';
 import { TARGETS } from './targets/index.js';
 
 const HELP = `
@@ -21,7 +22,9 @@ ${c.bold('Install')}
       --target a,b            ${Object.keys(TARGETS).length} harnesses: ${Object.keys(TARGETS).join(', ')}
       --scope project|user    Where to install (user = ~/.claude, claude target only)
       --only skills,agents    Install only some component kinds
+      --statusline            Claude Code: add the Saarthi status line (model, branch, context, cost)
       --dry-run  --force
+  status                    One-screen overview: install, health, budget, shield, memory
   list-installed [--files]  Show what Saarthi installed here
   doctor [--verbose]        Health check: missing/modified files, duplicates, versions
   repair [--force]          Restore missing files and update to this version
@@ -32,6 +35,10 @@ ${c.bold('Security & cost')}
       --json  --sarif [file]  --fail-on high  --repo-mode
   budget [--limit 200000]   Per-turn context cost of rules, descriptions and MCP servers
   cost [--since 7d] [--by day|model|project]   Token + $ usage from Claude Code transcripts
+
+${c.bold('Hooks & skills')}
+  hooks list | enable <id> | disable <id> | profile <minimal|standard|strict>
+  skills stats [--days 30]  Which installed skills are actually used
 
 ${c.bold('Memory')}
   memory list|add|forget|prune|promote|sessions|export|import
@@ -58,6 +65,12 @@ export async function main(argv) {
     switch (cmd) {
       case 'setup':
         return await setup(args);
+      case 'status':
+        return status(args);
+      case 'hooks':
+        return hooks(args);
+      case 'skills':
+        return skills(args);
       case 'install':
         return await install(args);
       case 'list-installed':
