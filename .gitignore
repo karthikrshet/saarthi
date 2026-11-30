@@ -1,0 +1,10 @@
+node_modules/
+.saarthi/memory/
+.saarthi/cache/
+*.log
+.DS_Store
+coverage/
+saarthi-shield.sarif
+.env
+.env.*
+!.env.example

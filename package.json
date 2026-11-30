@@ -1,0 +1,59 @@
+{
+  "name": "saarthi-harness",
+  "version": "1.0.0",
+  "description": "Agent harness performance system: agents, skills, commands, hooks, rules, memory, security shield and cost tracking for Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen and Antigravity.",
+  "type": "module",
+  "bin": {
+    "saarthi": "bin/saarthi.js",
+    "srt": "bin/saarthi.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "agents",
+    "skills",
+    "commands",
+    "rules",
+    "hooks",
+    "mcp-configs",
+    "manifests",
+    "schemas",
+    "evals",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "validate": "node bin/saarthi.js validate",
+    "scan:self": "node bin/saarthi.js scan --path . --repo-mode",
+    "stats": "node scripts/stats.js",
+    "readme:counts": "node scripts/stats.js --write"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "copilot",
+    "mcp",
+    "skills",
+    "hooks",
+    "developer-tools",
+    "llm"
+  ],
+  "author": "Karthik Rajesh Shet <https://karthikshet.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthikrshet/saarthi.git"
+  },
+  "homepage": "https://github.com/karthikrshet/saarthi#readme",
+  "bugs": {
+    "url": "https://github.com/karthikrshet/saarthi/issues"
+  }
+}
