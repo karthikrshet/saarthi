@@ -78,7 +78,7 @@ let stale = 0;
 for (const [rel, obj] of Object.entries(files)) {
   const abs = path.join(PKG_ROOT, rel);
   const next = JSON.stringify(obj, null, 2) + '\n';
-  const cur = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8') : null;
+  const cur = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') : null; // tolerate CRLF checkouts
   if (cur === next) continue;
   stale++;
   if (check) console.error(`stale: ${rel}`);
