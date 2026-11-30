@@ -21,7 +21,7 @@ const registry = readJSON(path.join(PKG_ROOT, 'hooks', 'registry.json'));
 const defaults = readJSON(path.join(PKG_ROOT, 'mcp-configs', 'default.json'));
 const author = { name: 'Karthik Rajesh Shet', url: 'https://karthikshet.com' };
 const repo = 'https://github.com/karthikrshet/saarthi';
-const description = `Agent harness: ${cat.agents.length} agents, ${cat.skills.length} skills, ${cat.commands.length} commands, ${registry.hooks.length} hooks, memory, security shield and cost tracking.`;
+const description = `Agent harness: ${cat.agents.length} agents, ${cat.skills.length} skills, ${cat.commands.filter((x) => !x.legacy).length} commands, ${registry.hooks.length} hooks, memory, security shield and cost tracking.`;
 
 // Claude Code plugin hooks: same shape as settings.json hooks, scripts resolved from the plugin root.
 const pluginHooks = {};
@@ -64,12 +64,25 @@ const files = {
     keywords: ['agents', 'skills', 'tdd', 'code-review', 'security'],
     skills: './skills/',
     mcpServers: './.mcp.json',
-    interface: { displayName: 'Saarthi', shortDescription: 'Skills, workflows and guardrails for coding agents', developerName: author.name, category: 'Productivity' },
+    interface: {
+      displayName: 'Saarthi',
+      shortDescription: 'Skills, workflows and guardrails for coding agents',
+      developerName: author.name,
+      category: 'Productivity',
+    },
   },
   '.agents/plugins/marketplace.json': {
     name: 'saarthi',
     interface: { displayName: 'Saarthi' },
-    plugins: [{ name: 'saarthi', version: PKG.version, source: { source: 'local', path: './' }, policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' }, category: 'Productivity' }],
+    plugins: [
+      {
+        name: 'saarthi',
+        version: PKG.version,
+        source: { source: 'local', path: './' },
+        policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' },
+        category: 'Productivity',
+      },
+    ],
   },
   '.mcp.json': { mcpServers: defaults.servers },
 };

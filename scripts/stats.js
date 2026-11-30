@@ -14,7 +14,9 @@ const profiles = loadProfiles(PKG_ROOT);
 const stats = {
   agents: cat.agents.length,
   skills: cat.skills.length,
-  commands: cat.commands.length,
+  commands: cat.commands.filter((x) => !x.legacy).length,
+  contexts: cat.contexts.length,
+  workflows: cat.workflows.length,
   rules: cat.rules.length,
   'rule-packs': new Set(cat.rules.map((r) => r.pack)).size,
   hooks: cat.hooks.length,
@@ -32,7 +34,9 @@ const readmes = fs.readdirSync(PKG_ROOT).filter((f) => /^README(\.[a-z-]+)?\.md$
 for (const f of readmes) {
   const p = path.join(PKG_ROOT, f);
   const before = fs.readFileSync(p, 'utf8');
-  const after = before.replace(/<!--count:([a-z-]+)-->[^<]*<!--\/count-->/g, (m, k) => (k in stats ? `<!--count:${k}-->${stats[k]}<!--/count-->` : m));
+  const after = before.replace(/<!--count:([a-z-]+)-->[^<]*<!--\/count-->/g, (m, k) =>
+    k in stats ? `<!--count:${k}-->${stats[k]}<!--/count-->` : m,
+  );
   if (after !== before) {
     fs.writeFileSync(p, after);
     console.log(`updated counts in ${f}`);
