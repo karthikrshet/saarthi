@@ -14,6 +14,8 @@ reviews:
     - "!.codex-plugin/**"
     - "!.agents/plugins/**"
     - "!package-lock.json"
+    - "!COMMANDS-QUICK-REF.md"
+    - "!docs/catalog.md"
   path_instructions:
     - path: "src/**"
       instructions: "Zero runtime dependencies. Every behaviour change needs a test in tests/. Check that install/uninstall stay reversible."

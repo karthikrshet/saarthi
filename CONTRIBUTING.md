@@ -30,7 +30,7 @@ npm test
 ## Before you open a PR
 
 ```bash
-npm run build:plugins && npm run build:docs && npm run readme:counts   # regenerate derived files
+npm run build:plugins && npm run build:docs && npm run build:guides && npm run readme:counts   # regenerate derived files
 npm run check           # validate + trigger evals + tests + generated-file checks
 npm run lint            # ESLint, Prettier, markdownlint
 npm run test:py         # Python package tests (if you touched src/llm)
