@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/hooks.schema.json",
+  "hooks": [
+    { "id": "guard-bash", "description": "Block destructive shell commands (rm -rf /, force-push main, curl | sh, --no-verify, DROP TABLE, reading .env).", "script": "scripts/guard-bash.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Bash" }, "cursor": { "event": "beforeShellExecution" } } },
+    { "id": "secret-guard", "description": "Refuse to write API keys, tokens or private keys into files.", "script": "scripts/secret-guard.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } } },
+    { "id": "protect-files", "description": "Protect .env, lockfiles, build output, git internals and custom paths from edits.", "script": "scripts/protect-files.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } } },
+    { "id": "mcp-guard", "description": "Block secrets in MCP tool arguments and calls to denied MCP servers.", "script": "scripts/mcp-guard.cjs", "category": "enforcement", "events": { "claude": { "event": "PreToolUse", "matcher": "mcp__.*" } } },
+    { "id": "format-on-edit", "description": "Run prettier/biome/ruff/black/gofmt/rustfmt on each edited file when installed.", "script": "scripts/format-on-edit.cjs", "category": "quality", "events": { "claude": { "event": "PostToolUse", "matcher": "Write|Edit|MultiEdit" }, "cursor": { "event": "afterFileEdit" } } },
+    { "id": "debug-leftovers", "description": "Flag console.log, debugger, pdb and dbg! left in source files.", "script": "scripts/debug-leftovers.cjs", "category": "quality", "events": { "claude": { "event": "PostToolUse", "matcher": "Write|Edit|MultiEdit" } } },
+    { "id": "typecheck-nudge", "description": "Before stopping, require tests/typecheck/lint if source files changed.", "script": "scripts/typecheck-nudge.cjs", "category": "quality", "events": { "claude": { "event": "Stop" } } },
+    { "id": "session-start", "description": "Load the last session summary and strongest instincts into context.", "script": "scripts/session-start.cjs", "category": "memory", "events": { "claude": { "event": "SessionStart" } } },
+    { "id": "session-end", "description": "Write a session summary (goal, files, commands, where it ended, tokens).", "script": "scripts/session-end.cjs", "category": "memory", "timeout": 60, "events": { "claude": { "event": "SessionEnd" }, "cursor": { "event": "stop" } } },
+    { "id": "learn-instincts", "description": "Continuous learning: turn repeated corrections into instincts with confidence scores.", "script": "scripts/learn-instincts.cjs", "category": "memory", "events": { "claude": { "event": "UserPromptSubmit" } } },
+    { "id": "pre-compact", "description": "Snapshot git state and task list before context compaction.", "script": "scripts/pre-compact.cjs", "category": "context", "events": { "claude": { "event": "PreCompact" } } },
+    { "id": "context-guard", "description": "Warn when the session is large and suggest save-session + compact.", "script": "scripts/context-guard.cjs", "category": "context", "events": { "claude": { "event": "UserPromptSubmit" } } },
+    { "id": "notify", "description": "Desktop notification when input is needed (set SAARTHI_NOTIFY=1).", "script": "scripts/notify.cjs", "category": "ux", "events": { "claude": { "event": "Notification" } } }
+  ]
+}
