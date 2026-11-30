@@ -66,10 +66,10 @@ export function validateCatalog(root = PKG_ROOT) {
   }
   for (const r of cat.rules) if (!r.body.trim()) errors.push(`${r.relFile}: empty rule`);
   for (const h of cat.hooks) {
-    if (!exists(path.join(root, 'hooks', h.script))) errors.push(`hooks/hooks.json: ${h.id} script missing (${h.script})`);
+    if (!exists(path.join(root, 'hooks', h.script))) errors.push(`hooks/registry.json: ${h.id} script missing (${h.script})`);
   }
   for (const [pname, p] of Object.entries({ ...profiles.profiles, ...profiles.packs })) {
-    for (const r of p.rules || []) if (!exists(path.join(root, 'rules', r))) errors.push(`profiles.json: ${pname} references missing rule pack "${r}"`);
+    for (const r of p.rules || []) if (r !== '*' && !exists(path.join(root, 'rules', r))) errors.push(`profiles.json: ${pname} references missing rule pack "${r}"`);
     for (const h of p.hooks || []) if (h !== '*' && !cat.hooks.some((x) => x.id === h)) errors.push(`profiles.json: ${pname} references missing hook "${h}"`);
     for (const m of p.mcp || []) if (m !== '*' && !cat.mcp[m]) errors.push(`profiles.json: ${pname} references missing MCP server "${m}"`);
   }
