@@ -6,56 +6,108 @@
       "description": "Block destructive shell commands: recursive deletes of root or home, force-pushes to main, piping remote scripts into a shell, skipping git hooks, dropping tables and reading env files.",
       "script": "scripts/guard-bash.cjs",
       "category": "enforcement",
-      "events": { "claude": { "event": "PreToolUse", "matcher": "Bash" }, "cursor": { "event": "beforeShellExecution" } }
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Bash"
+        },
+        "cursor": {
+          "event": "beforeShellExecution"
+        }
+      },
+      "tier": "minimal"
     },
     {
       "id": "secret-guard",
       "description": "Refuse to write API keys, tokens or private keys into files.",
       "script": "scripts/secret-guard.cjs",
       "category": "enforcement",
-      "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } }
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Write|Edit|MultiEdit"
+        }
+      },
+      "tier": "minimal"
     },
     {
       "id": "protect-files",
       "description": "Protect .env, lockfiles, build output, git internals and custom paths from edits.",
       "script": "scripts/protect-files.cjs",
       "category": "enforcement",
-      "events": { "claude": { "event": "PreToolUse", "matcher": "Write|Edit|MultiEdit" } }
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Write|Edit|MultiEdit"
+        }
+      },
+      "tier": "minimal"
     },
     {
       "id": "mcp-guard",
       "description": "Block secrets in MCP tool arguments and calls to denied MCP servers.",
       "script": "scripts/mcp-guard.cjs",
       "category": "enforcement",
-      "events": { "claude": { "event": "PreToolUse", "matcher": "mcp__.*" } }
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "mcp__.*"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "format-on-edit",
       "description": "Run prettier/biome/ruff/black/gofmt/rustfmt on each edited file when installed.",
       "script": "scripts/format-on-edit.cjs",
       "category": "quality",
-      "events": { "claude": { "event": "PostToolUse", "matcher": "Write|Edit|MultiEdit" }, "cursor": { "event": "afterFileEdit" } }
+      "events": {
+        "claude": {
+          "event": "PostToolUse",
+          "matcher": "Write|Edit|MultiEdit"
+        },
+        "cursor": {
+          "event": "afterFileEdit"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "debug-leftovers",
       "description": "Flag console.log, debugger, pdb and dbg! left in source files.",
       "script": "scripts/debug-leftovers.cjs",
       "category": "quality",
-      "events": { "claude": { "event": "PostToolUse", "matcher": "Write|Edit|MultiEdit" } }
+      "events": {
+        "claude": {
+          "event": "PostToolUse",
+          "matcher": "Write|Edit|MultiEdit"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "typecheck-nudge",
       "description": "Before stopping, require tests/typecheck/lint if source files changed.",
       "script": "scripts/typecheck-nudge.cjs",
       "category": "quality",
-      "events": { "claude": { "event": "Stop" } }
+      "events": {
+        "claude": {
+          "event": "Stop"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "session-start",
       "description": "Load the last session summary and strongest instincts into context.",
       "script": "scripts/session-start.cjs",
       "category": "memory",
-      "events": { "claude": { "event": "SessionStart" } }
+      "events": {
+        "claude": {
+          "event": "SessionStart"
+        }
+      },
+      "tier": "minimal"
     },
     {
       "id": "session-end",
@@ -63,35 +115,118 @@
       "script": "scripts/session-end.cjs",
       "category": "memory",
       "timeout": 60,
-      "events": { "claude": { "event": "SessionEnd" }, "cursor": { "event": "stop" } }
+      "events": {
+        "claude": {
+          "event": "SessionEnd"
+        },
+        "cursor": {
+          "event": "stop"
+        }
+      },
+      "tier": "minimal"
     },
     {
       "id": "learn-instincts",
       "description": "Continuous learning: turn repeated corrections into instincts with confidence scores.",
       "script": "scripts/learn-instincts.cjs",
       "category": "memory",
-      "events": { "claude": { "event": "UserPromptSubmit" } }
+      "events": {
+        "claude": {
+          "event": "UserPromptSubmit"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "pre-compact",
       "description": "Snapshot git state and task list before context compaction.",
       "script": "scripts/pre-compact.cjs",
       "category": "context",
-      "events": { "claude": { "event": "PreCompact" } }
+      "events": {
+        "claude": {
+          "event": "PreCompact"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "context-guard",
       "description": "Warn when the session is large and suggest save-session + compact.",
       "script": "scripts/context-guard.cjs",
       "category": "context",
-      "events": { "claude": { "event": "UserPromptSubmit" } }
+      "events": {
+        "claude": {
+          "event": "UserPromptSubmit"
+        }
+      },
+      "tier": "standard"
     },
     {
       "id": "notify",
       "description": "Desktop notification when input is needed (set SAARTHI_NOTIFY=1).",
       "script": "scripts/notify.cjs",
       "category": "ux",
-      "events": { "claude": { "event": "Notification" } }
+      "events": {
+        "claude": {
+          "event": "Notification"
+        }
+      },
+      "tier": "standard"
+    },
+    {
+      "id": "config-protection",
+      "description": "Block edits that weaken linters, type checkers, coverage thresholds or skip tests instead of fixing the code.",
+      "script": "scripts/config-protection.cjs",
+      "category": "quality",
+      "tier": "standard",
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Write|Edit|MultiEdit"
+        }
+      }
+    },
+    {
+      "id": "dev-server-guard",
+      "description": "Stop long-running dev servers from being started in the foreground, which hangs the session.",
+      "script": "scripts/dev-server-guard.cjs",
+      "category": "ux",
+      "tier": "standard",
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Bash"
+        },
+        "cursor": {
+          "event": "beforeShellExecution"
+        }
+      }
+    },
+    {
+      "id": "skill-tracker",
+      "description": "Record which skills are used so `saarthi skills stats` can show unused ones.",
+      "script": "scripts/skill-tracker.cjs",
+      "category": "context",
+      "tier": "standard",
+      "events": {
+        "claude": {
+          "event": "PostToolUse",
+          "matcher": "Skill"
+        }
+      }
+    },
+    {
+      "id": "push-review-gate",
+      "description": "Opt-in (strict pack): pause the first git push of a session until a code review has run.",
+      "script": "scripts/push-review-gate.cjs",
+      "category": "quality",
+      "tier": "standard",
+      "events": {
+        "claude": {
+          "event": "PreToolUse",
+          "matcher": "Bash"
+        }
+      }
     }
   ]
 }
