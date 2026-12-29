@@ -34,7 +34,7 @@ No Mahabharata, Krishna não lutou: foi o **saarthi** (cocheiro) de Arjuna — g
 ## Começo rápido
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Plugin do Claude Code:

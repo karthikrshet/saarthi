@@ -34,7 +34,7 @@ En el Mahabharata, Krishna no luchó: fue el **saarthi** (auriga) de Arjuna, qui
 ## Inicio rápido
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Plugin de Claude Code:

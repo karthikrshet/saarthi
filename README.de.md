@@ -34,7 +34,7 @@ Im Mahabharata kämpfte Krishna nicht selbst – er war Arjunas **Saarthi**, der
 ## Schnellstart
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Claude-Code-Plugin:

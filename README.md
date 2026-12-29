@@ -10,7 +10,7 @@ Agents, skills, slash commands, hooks, rules, memory, a security shield and cost
 installed once, enforced every session, across <!--count:harnesses-->20<!--/count--> AI coding harnesses.
 
 [![CI](https://github.com/karthikrshet/saarthi/actions/workflows/ci.yml/badge.svg)](https://github.com/karthikrshet/saarthi/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/saarthi-harness?color=ff9933)](https://www.npmjs.com/package/saarthi-harness)
+[![Release](https://img.shields.io/github/v/release/karthikrshet/saarthi?color=ff9933)](https://github.com/karthikrshet/saarthi/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-181640.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -74,7 +74,7 @@ context until a task matches. Commands are thin entry points that delegate to ag
 ### Guided setup (any harness)
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Detects which harnesses you use (`.claude/`, `.cursor/`, `AGENTS.md`, …) and your stack (`package.json`,
@@ -89,7 +89,7 @@ Detects which harnesses you use (`.claude/`, `.cursor/`, `AGENTS.md`, …) and y
 On older Claude Code versions use two steps: `/plugin marketplace add karthikrshet/saarthi`, then `/plugin install saarthi@saarthi`.
 
 The plugin ships agents, skills, commands, hooks and the default MCP server. Rules are not part of the
-plugin format — add them with `npx saarthi-harness install --only rules`.
+plugin format — add them with `npx github:karthikrshet/saarthi install --only rules`.
 
 ### Codex plugin
 
@@ -109,7 +109,7 @@ docker run --rm -v "$PWD:/work" saarthi install       # see docker/Dockerfile
 ### Project installer (every harness)
 
 ```bash
-npx saarthi-harness install --profile standard --pack typescript,nestjs,payments --target claude,cursor,codex
+npx github:karthikrshet/saarthi install --profile standard --pack typescript,nestjs,payments --target claude,cursor,codex
 ```
 
 > **Pick one install method per harness.** Installing the Claude plugin *and* the project installer for
@@ -345,7 +345,7 @@ The repository root is the single source of truth; adapters and plugin manifests
 New skills and agents are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). The short version:
 
 ```bash
-npx saarthi-harness new skill my-skill   # or: node bin/saarthi.js new skill my-skill
+npx github:karthikrshet/saarthi new skill my-skill   # or: node bin/saarthi.js new skill my-skill
 npm run check && npm run lint
 ```
 

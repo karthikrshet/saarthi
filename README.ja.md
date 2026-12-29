@@ -34,7 +34,7 @@ plan → test → implement → review → verify → remember → improve
 ## はじめに
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Claude Code プラグイン：
