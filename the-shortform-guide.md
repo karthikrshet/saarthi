@@ -5,7 +5,7 @@ Everything you need in five minutes. For the why behind it, read [the longform g
 ## Install (pick one per harness)
 
 ```bash
-npx saarthi-harness setup                                   # any harness, guided
+npx github:karthikrshet/saarthi setup                                   # any harness, guided
 /plugin install saarthi --marketplace karthikrshet/saarthi  # Claude Code plugin
 codex plugin marketplace add karthikrshet/saarthi           # Codex
 ```

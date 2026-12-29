@@ -4,22 +4,22 @@
 
 ```bash
 cd your-project
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Setup detects your harnesses and stack and proposes a profile. Non-interactive:
 
 ```bash
-npx saarthi-harness install --profile standard --pack typescript,payments --target claude
+npx github:karthikrshet/saarthi install --profile standard --pack typescript,payments --target claude
 ```
 
 ## 2. Check the install
 
 ```bash
-npx saarthi-harness status     # one-screen overview
-npx saarthi-harness doctor     # files present, no duplicate installs
-npx saarthi-harness scan       # Saarthi Shield grade for your agent config
-npx saarthi-harness budget     # per-turn context cost per harness
+npx github:karthikrshet/saarthi status     # one-screen overview
+npx github:karthikrshet/saarthi doctor     # files present, no duplicate installs
+npx github:karthikrshet/saarthi scan       # Saarthi Shield grade for your agent config
+npx github:karthikrshet/saarthi budget     # per-turn context cost per harness
 ```
 
 ## 3. Use the loop
@@ -45,6 +45,6 @@ Stopping mid-task? `/save-session`. Next morning: `/resume-session`.
 ## Uninstall
 
 ```bash
-npx saarthi-harness uninstall          # keeps files you edited and your memory
-npx saarthi-harness uninstall --purge  # also deletes .saarthi/
+npx github:karthikrshet/saarthi uninstall          # keeps files you edited and your memory
+npx github:karthikrshet/saarthi uninstall --purge  # also deletes .saarthi/
 ```

@@ -68,7 +68,7 @@ def render(data: dict) -> str:
         f"<p><b>{e(str(inst.get('profile')))}</b> profile · packs: {e(', '.join(inst.get('packs') or []) or 'none')} · "
         f"targets: {e(', '.join(inst.get('targets') or []))} · {data['files']} tracked entries · v{e(str(inst.get('version')))}</p>"
         if inst
-        else "<p>Saarthi is not installed here. Run <code>npx saarthi-harness setup</code>.</p>"
+        else "<p>Saarthi is not installed here. Run <code>npx github:karthikrshet/saarthi setup</code>.</p>"
     )
     inst_rows = (
         "".join(f"<tr><td>{float(i.get('confidence', 0)):.2f}</td><td>{int(i.get('seen', 1))}</td><td>{e(str(i.get('text', '')))}</td></tr>" for i in data["instincts"])

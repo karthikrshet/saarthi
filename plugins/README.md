@@ -7,7 +7,7 @@ Never edit the generated files by hand — change the source and regenerate.
 |---|---|---|---|
 | Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `/plugin install saarthi --marketplace karthikrshet/saarthi` |
 | Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `codex plugin marketplace add karthikrshet/saarthi` |
-| Every other harness | — | — | `npx saarthi-harness install --target <harness>` |
+| Every other harness | — | — | `npx github:karthikrshet/saarthi install --target <harness>` |
 
 What each plugin contains:
 

@@ -37,7 +37,7 @@
 ## शुरू करें
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Claude Code प्लगइन:

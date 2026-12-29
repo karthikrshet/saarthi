@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with `npx saarthi-harness doctor --verbose`. It reports missing or modified files, duplicate installs and version drift.
+Start with `npx github:karthikrshet/saarthi doctor --verbose`. It reports missing or modified files, duplicate installs and version drift.
 
 ## Install
 
