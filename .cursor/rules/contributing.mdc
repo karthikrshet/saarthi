@@ -5,6 +5,6 @@ alwaysApply: true
 ---
 
 - This repo is an agent harness: `agents/`, `skills/`, `commands/`, `rules/` are the source of truth.
-- Never hand-edit generated files: `hooks/hooks.json`, `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `.mcp.json`, `COMMANDS-QUICK-REF.md`, `docs/catalog.md`.
+- Never hand-edit generated files: `hooks/hooks.json`, `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `.mcp.json`, `COMMANDS-QUICK-REF.md`, `docs/catalog.md`, and each harness folder `README.md`.
 - No runtime dependencies in `src/` or `hooks/`. Hook scripts are CommonJS (`.cjs`).
 - Before finishing: `npm run validate && npm run eval && npm test && npm run build:plugins -- --check && npm run build:docs -- --check`.

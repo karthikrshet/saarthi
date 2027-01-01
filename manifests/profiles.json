@@ -24,7 +24,10 @@
         "session-end",
         "learn-instincts",
         "pre-compact",
-        "context-guard"
+        "context-guard",
+        "config-protection",
+        "dev-server-guard",
+        "skill-tracker"
       ],
       "mcp": ["chrome-devtools"],
       "contexts": true,
@@ -225,6 +228,36 @@
       "tags": [],
       "contexts": true,
       "workflows": true
+    },
+    "react": {
+      "description": "React/Next.js reviewer, testing skill and rules",
+      "tags": ["frontend"],
+      "rules": ["react", "frontend"]
+    },
+    "vue": {
+      "description": "Vue/Nuxt reviewer, patterns and rules",
+      "tags": ["frontend"],
+      "rules": ["vue", "frontend"]
+    },
+    "angular": {
+      "description": "Angular reviewer, patterns and rules",
+      "tags": ["frontend"],
+      "rules": ["angular", "frontend"]
+    },
+    "cpp": {
+      "description": "C++ reviewer, patterns, testing and rules",
+      "tags": ["cpp"],
+      "rules": ["cpp"]
+    },
+    "flutter": {
+      "description": "Flutter/Dart reviewer, patterns and rules",
+      "tags": ["dart", "mobile"],
+      "rules": ["dart"]
+    },
+    "strict": {
+      "description": "Strict hook profile extras: push-review gate",
+      "tags": [],
+      "hooks": ["push-review-gate"]
     }
   }
 }

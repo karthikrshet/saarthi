@@ -32,9 +32,21 @@ function config(input) {
   }
 }
 
+const TIERS = ['minimal', 'standard', 'strict'];
+const tierArg = process.argv.includes('--tier') ? process.argv[process.argv.indexOf('--tier') + 1] : 'standard';
+
+/**
+ * A hook is skipped when it is disabled by id (config or env), or when its tier is above the active
+ * hook profile (SAARTHI_HOOK_PROFILE or config.hookProfile; default "standard").
+ */
 function disabled(input, id) {
   const cfg = config(input);
-  return (cfg.disabledHooks || []).includes(id) || process.env[`SAARTHI_DISABLE_${id.toUpperCase().replace(/-/g, '_')}`] === '1';
+  if ((cfg.disabledHooks || []).includes(id)) return true;
+  if (process.env[`SAARTHI_DISABLE_${id.toUpperCase().replace(/-/g, '_')}`] === '1') return true;
+  const profile = process.env.SAARTHI_HOOK_PROFILE || cfg.hookProfile || 'standard';
+  const p = TIERS.indexOf(profile);
+  const t = TIERS.indexOf(tierArg);
+  return p >= 0 && t > p;
 }
 
 /** Block the action and explain why (fed back to the agent). */

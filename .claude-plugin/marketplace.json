@@ -9,8 +9,8 @@
     {
       "name": "saarthi",
       "source": "./",
-      "description": "Agent harness: 68 agents, 149 skills, 86 commands, 13 hooks, memory, security shield and cost tracking.",
-      "version": "1.1.0",
+      "description": "Agent harness: 81 agents, 174 skills, 102 commands, 17 hooks, memory, security shield and cost tracking.",
+      "version": "1.2.0",
       "category": "productivity"
     }
   ]

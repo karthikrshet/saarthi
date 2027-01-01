@@ -42,6 +42,8 @@
     "accessibility",
     "i18n",
     "observability",
-    "legacy"
+    "legacy",
+    "cpp",
+    "dart"
   ]
 }

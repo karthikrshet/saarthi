@@ -10,7 +10,7 @@ Agents, skills, slash commands, hooks, rules, memory, a security shield and cost
 installed once, enforced every session, across <!--count:harnesses-->20<!--/count--> AI coding harnesses.
 
 [![CI](https://github.com/karthikrshet/saarthi/actions/workflows/ci.yml/badge.svg)](https://github.com/karthikrshet/saarthi/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/saarthi-harness?color=ff9933)](https://www.npmjs.com/package/saarthi-harness)
+[![Release](https://img.shields.io/github/v/release/karthikrshet/saarthi?color=ff9933)](https://github.com/karthikrshet/saarthi/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-181640.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -40,26 +40,26 @@ the parts that matter with hooks:
 
 | | |
 |---|---|
-| 🧭 **Plan before code** | `planner` and `architect` agents, `/plan`, `/multi-plan` |
-| 🧪 **Test-driven by default** | `tdd-guide` agent, `tdd-workflow` skill, `/tdd`, a stop-hook that asks for verification |
-| 🔍 **Fresh-context review** | `code-reviewer`, `security-reviewer` and 12 language reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
-| 🧠 **Memory that compounds** | Session summaries, resume, and *instincts* — corrections that gain confidence each time they repeat |
-| 🛡️ **Guardrails** | Hooks block `rm -rf /`, force-pushes to `main`, `curl \| sh`, secrets in files, edits to `.env` and lockfiles |
-| 🔐 **Saarthi Shield** | Scans your agent config for leaked keys, risky permissions, unpinned MCP servers and prompt injection (SARIF for GitHub code scanning) |
-| 💸 **Cost & context control** | `saarthi budget` per harness, `saarthi cost` from real transcripts, pre-compact snapshots |
-| 🌐 **One source, many harnesses** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen Code, Antigravity, Zed, Kimi, Trae, CodeBuddy, Qoder, Grok, Hermes, Pi, OpenClaw, AdaL |
-| 🔁 **Cross-model review** | `/multi-review` and the Python `saarthi-llm review` send one diff to Claude, OpenAI, Gemini and Ollama in parallel and merge the findings |
-| 📊 **Local dashboard** | `python saarthi_dashboard.py` — memory, instincts, sessions and token usage in your browser |
+| **Plan before code** | `planner` and `architect` agents, `/plan`, `/multi-plan` |
+| **Test-driven by default** | `tdd-guide` agent, `tdd-workflow` skill, `/tdd`, a stop-hook that asks for verification |
+| **Fresh-context review** | `code-reviewer`, `security-reviewer` and 19 language and framework reviewers; `/multi-review` asks Codex/Gemini for a second opinion |
+| **Memory that compounds** | Session summaries, resume, and *instincts* — corrections that gain confidence each time they repeat |
+| **Guardrails** | Hooks block `rm -rf /`, force-pushes to `main`, `curl \| sh`, secrets in files, edits to `.env` and lockfiles |
+| **Saarthi Shield** | Scans your agent config for leaked keys, risky permissions, unpinned MCP servers and prompt injection (SARIF for GitHub code scanning) |
+| **Cost & context control** | `saarthi budget` per harness, `saarthi cost` from real transcripts, pre-compact snapshots |
+| **One source, many harnesses** | Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Kiro, Qwen Code, Antigravity, Zed, Kimi, Trae, CodeBuddy, Qoder, Grok, Hermes, Pi, OpenClaw, AdaL |
+| **Cross-model review** | `/multi-review` and the Python `saarthi-llm review` send one diff to Claude, OpenAI, Gemini and Ollama in parallel and merge the findings |
+| **Local dashboard** | `python saarthi_dashboard.py` — memory, instincts, sessions and token usage in your browser |
 
 ## What's inside
 
 | Component | Count | Highlights |
 |---|---|---|
-| Agents | <!--count:agents-->68<!--/count--> | planner, architect, tdd-guide, code-reviewer, security-reviewer, verifier, debugger, payments-integrator, mcp-server-builder, rag-engineer, cross-model-reviewer, 12 language reviewers |
-| Skills | <!--count:skills-->149<!--/count--> | TDD, verification loop, security, API/DB design, frontend, DevOps, **AI integrations** (Claude, OpenAI, Gemini, Azure OpenAI, Bedrock, Ollama, Groq, Sarvam, Vercel AI SDK, LangGraph, CrewAI, LlamaIndex, vector DBs, voice agents), **payments & India fintech** (Razorpay/Stripe/PhonePe, UPI AutoPay, GST, ledgers), content and business |
-| Commands | <!--count:commands-->86<!--/count--> | `/plan` `/tdd` `/code-review` `/verify` `/ship` `/build-fix` `/multi-review` `/save-session` `/resume-session` `/context-budget` `/security-scan` `/pay-integrate` `/mcp-new` … |
-| Hooks | <!--count:hooks-->13<!--/count--> | guard-bash, secret-guard, protect-files, mcp-guard, format-on-edit, debug-leftovers, typecheck-nudge, session-start, session-end, learn-instincts, pre-compact, context-guard, notify |
-| Rules | <!--count:rules-->21<!--/count--> in <!--count:rule-packs-->16<!--/count--> packs | Short always-on standards: `common` plus TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP, Ruby, Swift, NestJS, frontend, backend, DevOps, AI, payments |
+| Agents | <!--count:agents-->81<!--/count--> | planner, architect, tdd-guide, code-reviewer, security-reviewer, verifier, debugger, payments-integrator, mcp-server-builder, rag-engineer, cross-model-reviewer, code-simplifier, silent-failure-hunter, 19 language and framework reviewers |
+| Skills | <!--count:skills-->174<!--/count--> | TDD, verification loop, security, API/DB design, frontend, DevOps, **AI integrations** (Claude, OpenAI, Gemini, Azure OpenAI, Bedrock, Ollama, Groq, Sarvam, Vercel AI SDK, LangGraph, CrewAI, LlamaIndex, vector DBs, voice agents), **payments & India fintech** (Razorpay/Stripe/PhonePe, UPI AutoPay, GST, ledgers), content and business |
+| Commands | <!--count:commands-->102<!--/count--> | `/plan` `/tdd` `/code-review` `/verify` `/ship` `/build-fix` `/multi-review` `/save-session` `/resume-session` `/context-budget` `/security-scan` `/pay-integrate` `/mcp-new` … |
+| Hooks | <!--count:hooks-->17<!--/count--> | guard-bash, secret-guard, protect-files, mcp-guard, config-protection, dev-server-guard, format-on-edit, debug-leftovers, typecheck-nudge, session-start, session-end, learn-instincts, skill-tracker, pre-compact, context-guard, notify, push-review-gate (opt-in) |
+| Rules | <!--count:rules-->26<!--/count--> in <!--count:rule-packs-->21<!--/count--> packs | Short always-on standards: `common` plus TypeScript, Python, Go, Rust, Java/Kotlin, C#, PHP, Ruby, Swift, NestJS, frontend, backend, DevOps, AI, payments |
 | MCP servers | <!--count:mcp-servers-->13<!--/count--> | `chrome-devtools` by default; opt-in GitHub, Context7, Playwright, Postgres, Sentry, Linear, Supabase, Razorpay, Stripe, Vercel… |
 | Context modes | <!--count:contexts-->7<!--/count--> | `/mode dev` `review` `research` `debug` `incident` `teach` `ship` |
 | Workflow playbooks | <!--count:workflows-->9<!--/count--> | `/workflow feature` `bugfix` `refactor` `release` `security-audit` `payment-integration` `llm-feature` … |
@@ -74,7 +74,7 @@ context until a task matches. Commands are thin entry points that delegate to ag
 ### Guided setup (any harness)
 
 ```bash
-npx saarthi-harness setup
+npx github:karthikrshet/saarthi setup
 ```
 
 Detects which harnesses you use (`.claude/`, `.cursor/`, `AGENTS.md`, …) and your stack (`package.json`,
@@ -89,7 +89,7 @@ Detects which harnesses you use (`.claude/`, `.cursor/`, `AGENTS.md`, …) and y
 On older Claude Code versions use two steps: `/plugin marketplace add karthikrshet/saarthi`, then `/plugin install saarthi@saarthi`.
 
 The plugin ships agents, skills, commands, hooks and the default MCP server. Rules are not part of the
-plugin format — add them with `npx saarthi-harness install --only rules`.
+plugin format — add them with `npx github:karthikrshet/saarthi install --only rules`.
 
 ### Codex plugin
 
@@ -109,7 +109,7 @@ docker run --rm -v "$PWD:/work" saarthi install       # see docker/Dockerfile
 ### Project installer (every harness)
 
 ```bash
-npx saarthi-harness install --profile standard --pack typescript,nestjs,payments --target claude,cursor,codex
+npx github:karthikrshet/saarthi install --profile standard --pack typescript,nestjs,payments --target claude,cursor,codex
 ```
 
 > **Pick one install method per harness.** Installing the Claude plugin *and* the project installer for
@@ -124,8 +124,8 @@ npx saarthi-harness install --profile standard --pack typescript,nestjs,payments
 | `full` | Every component and rule pack | Exploring, or large polyglot repos |
 | `research` | Research, writing, product and business workflows | Non-coding sessions |
 
-Add packs for your stack: `typescript` `python` `golang` `rust` `java` `csharp` `php` `ruby` `swift` `nestjs`
-`frontend` `backend` `database` `mobile` `devops` `data-ml` `ai-agents` `payments` `content` `business` `i18n`,
+Add packs for your stack: `typescript` `python` `golang` `rust` `java` `csharp` `php` `ruby` `swift` `cpp` `nestjs` `react` `vue` `angular` `flutter`
+`frontend` `backend` `database` `mobile` `devops` `data-ml` `ai-agents` `payments` `content` `business` `i18n` `strict` `legacy` `modes`,
 plus `mcp-github` `mcp-context7` `mcp-playwright` `mcp-postgres` `mcp-sentry` `mcp-linear` `mcp-supabase`
 `mcp-razorpay` `mcp-stripe` `mcp-vercel` `mcp-thinking` `mcp-memory`. Browse everything with `saarthi catalog`.
 
@@ -134,6 +134,7 @@ plus `mcp-github` `mcp-context7` `mcp-playwright` `mcp-postgres` `mcp-sentry` `m
 ```text
 saarthi setup                         guided install
 saarthi install --profile <p> --pack a,b --target a,b [--scope user] [--only skills,agents] [--dry-run]
+saarthi status                        one-screen overview: install, health, budget, shield, memory
 saarthi list-installed [--files]      what Saarthi installed here
 saarthi doctor [--verbose]            missing/modified files, duplicate installs, versions
 saarthi repair [--force]              restore and update to the current version
@@ -143,6 +144,8 @@ saarthi scan [path] [--sarif] [--fail-on high]   Saarthi Shield
 saarthi budget [--harness claude]                per-turn context cost per harness
 saarthi cost [--since 7d] [--by day|model|project]   tokens and $ from Claude Code transcripts
 
+saarthi hooks list | enable <id> | disable <id> | profile <minimal|standard|strict>
+saarthi skills stats [--days 30]                 which installed skills are actually used
 saarthi memory list|add|forget|prune|promote|sessions|export|import
 saarthi catalog [query] [--kind skills] [--tag security]
 saarthi new <agent|skill|command|rule> <name>
@@ -201,7 +204,7 @@ Modes live in `contexts/`, playbooks in `workflows/`. Both install into `.saarth
 ## Python: cross-model review and dashboard
 
 ```bash
-pip install -e .                                   # stdlib only, Python 3.9+
+pip install -e .                                   # stdlib only, Python 3.10+
 git diff origin/main...HEAD | saarthi-llm review --diff - --providers anthropic,openai,gemini
 python saarthi_dashboard.py --project ~/code/my-app   # http://127.0.0.1:8765
 ```
@@ -234,30 +237,45 @@ CRITICAL/HIGH — usable as a CI gate. See [src/llm/README.md](src/llm/README.md
 
 | Harness | Agents | Skills | Commands | Rules | Hooks | MCP |
 |---|---|---|---|---|---|---|
-| Claude Code | ✅ native | ✅ native | ✅ native | ✅ `CLAUDE.md` imports | ✅ native | ✅ `.mcp.json` |
-| Codex | 🟡 indexed in `AGENTS.md` | ✅ native | ✅ prompts | ✅ `AGENTS.md` | ❌ | ✅ `config.toml` |
-| Cursor | 🟡 agent-requested rules | 🟡 agent-requested rules | ✅ native | ✅ `.mdc` | 🟡 shell + edit hooks | ✅ |
-| OpenCode | ✅ subagents | ✅ native | ✅ native | ✅ `AGENTS.md` | ❌ | ✅ |
-| Gemini CLI | 🟡 context files | 🟡 context files | ✅ `.toml` | ✅ `GEMINI.md` | ❌ | ✅ |
-| GitHub Copilot | ✅ custom agents | 🟡 | ✅ prompt files | ✅ instructions | ❌ | ✅ `.vscode/mcp.json` |
-| Windsurf | 🟡 model-decision rules | 🟡 | ✅ workflows | ✅ | ❌ | global only |
-| Kiro | 🟡 manual steering | 🟡 | 🟡 | ✅ steering | ❌ | ✅ |
-| Qwen Code | ✅ | 🟡 | ✅ `.toml` | ✅ `QWEN.md` | ❌ | ✅ |
-| Antigravity | 🟡 rules | ✅ | ✅ workflows | ✅ | ❌ | global only |
-| Zed | 🟡 index | 🟡 index | ❌ | ✅ `.rules` | ❌ | settings |
-| CodeBuddy ᵇ | ✅ | ✅ | ✅ | ✅ `CODEBUDDY.md` | ❌ | manual |
-| Qoder ᵇ | ✅ | ✅ | ✅ | ✅ `.qoder/rules` | ❌ | manual |
-| Kimi Code ᵇ | ✅ | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Grok CLI ᵇ | ✅ | ✅ | ✅ | ✅ `GROK.md` | ❌ | manual |
-| AdaL ᵇ | ✅ | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Hermes Agent ᵇ | 🟡 index | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| Pi ᵇ | 🟡 index | ✅ | ✅ | ✅ `AGENTS.md` | ❌ | manual |
-| OpenClaw ᵇ | 🟡 index | ✅ | ❌ | ✅ `AGENTS.md` | ❌ | manual |
-| Trae ᵇ | 🟡 index | 🟡 index | ❌ | ✅ `project_rules.md` | ❌ | manual |
+| [Claude Code](.claude/README.md) | Native | Native | Native | Yes: `CLAUDE.md` imports | Native | Yes: `.mcp.json` |
+| [Codex](.codex/README.md) | Partial: indexed in `AGENTS.md` | Native | Yes: prompts | Yes: `AGENTS.md` | No | Yes: `config.toml` |
+| [Cursor](.cursor/README.md) | Partial: agent-requested rules | Partial: agent-requested rules | Native | Yes: `.mdc` | Partial: shell + edit hooks | Yes |
+| [OpenCode](.opencode/README.md) | Yes: subagents | Native | Native | Yes: `AGENTS.md` | No | Yes |
+| [Gemini CLI](.gemini/README.md) | Partial: context files | Partial: context files | Yes: `.toml` | Yes: `GEMINI.md` | No | Yes |
+| GitHub Copilot | Yes: custom agents | Partial | Yes: prompt files | Yes: instructions | No | Yes: `.vscode/mcp.json` |
+| [Windsurf](.windsurf/README.md) | Partial: model-decision rules | Partial | Yes: workflows | Yes | No | global only |
+| [Kiro](.kiro/README.md) | Partial: manual steering | Partial | Partial | Yes: steering | No | Yes |
+| [Qwen Code](.qwen/README.md) | Yes | Partial | Yes: `.toml` | Yes: `QWEN.md` | No | Yes |
+| [Antigravity](.agent/README.md) | Partial: rules | Yes | Yes: workflows | Yes | No | global only |
+| [Zed](.zed/README.md) | Partial: index | Partial: index | No | Yes: `.rules` | No | settings |
+| [CodeBuddy](.codebuddy/README.md) * | Yes | Yes | Yes | Yes: `CODEBUDDY.md` | No | manual |
+| [Qoder](.qoder/README.md) * | Yes | Yes | Yes | Yes: `.qoder/rules` | No | manual |
+| [Kimi Code](.kimi/README.md) * | Yes | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Grok CLI](.grok/README.md) * | Yes | Yes | Yes | Yes: `GROK.md` | No | manual |
+| [AdaL](.adal/README.md) * | Yes | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Hermes Agent](.hermes/README.md) * | Partial: index | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [Pi](.pi/README.md) * | Partial: index | Yes | Yes | Yes: `AGENTS.md` | No | manual |
+| [OpenClaw](.openclaw/README.md) * | Partial: index | Yes | No | Yes: `AGENTS.md` | No | manual |
+| [Trae](.trae/README.md) * | Partial: index | Partial: index | No | Yes: `project_rules.md` | No | manual |
 
-ᵇ Best-effort: these tools' file layouts are young and change often. The installer warns, and fixes are very welcome.
+\* Best-effort: these tools' file layouts are young and change often. The installer warns, and fixes are very welcome.
+
+Each harness folder in this repository (for example [`.kimi/`](.kimi/README.md) or [`.kiro/`](.kiro/README.md)) has a generated guide listing exactly which files Saarthi writes for that tool.
 
 The installer prints these limits for the targets you choose.
+
+## Hook profiles and the status line
+
+```bash
+saarthi hooks profile minimal      # only safety + memory hooks run (fast, quiet)
+saarthi hooks profile standard     # default
+saarthi hooks disable format-on-edit
+SAARTHI_HOOK_PROFILE=minimal claude   # one-off override for a session
+saarthi install --target claude --statusline
+```
+
+The status line shows `model · project (branch) · ctx 48k · $1.20 · 6 instincts` and is never installed over a
+status line you already have.
 
 ## Configuration
 
@@ -265,6 +283,7 @@ Optional `.saarthi/config.json` in your project:
 
 ```json
 {
+  "hookProfile": "standard",
   "disabledHooks": ["format-on-edit"],
   "blockedCommands": ["prisma migrate reset", "rails db:drop"],
   "protectedPaths": ["^migrations/applied/"],
@@ -326,7 +345,7 @@ The repository root is the single source of truth; adapters and plugin manifests
 New skills and agents are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). The short version:
 
 ```bash
-npx saarthi-harness new skill my-skill   # or: node bin/saarthi.js new skill my-skill
+npx github:karthikrshet/saarthi new skill my-skill   # or: node bin/saarthi.js new skill my-skill
 npm run check && npm run lint
 ```
 

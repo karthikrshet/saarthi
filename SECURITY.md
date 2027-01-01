@@ -17,7 +17,7 @@ a harness to run unintended commands.
 Install Saarthi only from:
 
 - this repository: `github.com/karthikrshet/saarthi`
-- npm: [`saarthi-harness`](https://www.npmjs.com/package/saarthi-harness)
+- GitHub: `npx github:karthikrshet/saarthi`. Saarthi is **not on npm**, so a package called `saarthi-harness` there is not from this project
 - the plugin marketplaces that point to this repository
 
 Re-uploads elsewhere may be modified. Saarthi has zero runtime dependencies; if a package claiming to be
