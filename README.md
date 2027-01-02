@@ -349,6 +349,8 @@ npx github:karthikrshet/saarthi new skill my-skill   # or: node bin/saarthi.js n
 npm run check && npm run lint
 ```
 
+New here? These issues are small and say exactly what to change: [good first issues](https://github.com/karthikrshet/saarthi/labels/good%20first%20issue). Larger ones are under [help wanted](https://github.com/karthikrshet/saarthi/labels/help%20wanted). Write a comment on the issue before you start.
+
 ## FAQ
 
 **Will it overwrite my `CLAUDE.md` or settings?** No. It edits only a marked block / owned keys and removes them cleanly on uninstall.
