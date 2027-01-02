@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+
+- `guard-bash` blocks `rm -rf ~/`, `rm -r -f /` and other spellings, and a force-push to main when `--force` comes last or the branch has a `+`.
+
 ## [1.2.0] — 2026-12-01
 
 ### Added
