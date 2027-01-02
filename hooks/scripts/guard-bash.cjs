@@ -7,10 +7,17 @@ const cmd = commandOf(input);
 if (!cmd) allow();
 
 const RULES = [
-  [/\brm\s+-[a-z]*r[a-z]*f?[a-z]*\s+(\/|~|\$HOME|\/\*|\.\s*$|\*)(\s|$)/i, 'Recursive delete of root, home or the whole working tree.'],
   [
-    /\bgit\s+push\b[^\n]*(--force|-f)(\s|$)(?![^\n]*--force-with-lease)[^\n]*\b(main|master|production|prod)\b/,
+    /\brm\s+(?=(?:[^\s;|&]+\s+)*?(?:-[a-z]*r|--recursive\b))(?:[^\s;|&]+\s+)*?["']?(?:\/\*?|~\/?\*?|\$\{?HOME\}?\/?\*?|\.\/?|\*)["']?(?=[\s;|&]|$)/i,
+    'Recursive delete of root, home or the whole working tree.',
+  ],
+  [
+    /\bgit\s+push\b(?=[^\n;|&]*\s(?:--force|-[a-z]*f)(?:\s|$))[^\n;|&]*(?:[\s:+]|refs\/heads\/)(?:main|master|production|prod)(?=[\s;|&:]|$)/,
     'Force-push to a protected branch. Use a feature branch or --force-with-lease.',
+  ],
+  [
+    /\bgit\s+push\b[^\n;|&]*\s\+(?:refs\/heads\/)?(?:[^\s;|&]+:(?:refs\/heads\/)?)?(?:main|master|production|prod)(?=[\s;|&:]|$)/,
+    'A + before the branch is a force-push to a protected branch. Use a feature branch or --force-with-lease.',
   ],
   [/\bgit\s+reset\s+--hard\s+(origin\/)?(main|master)\b/, 'Hard reset of main discards work. Stash or branch first.'],
   [/\bgit\s+(commit|push)\b[^\n]*--no-verify/, 'Skipping git hooks with --no-verify. Fix the failing check instead.'],
